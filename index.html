@@ -1,384 +1,345 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Güç Yüzükleri</title>
-  <link rel="icon" href="data:,">
-  <style>
-    html, body { margin: 0; height: 100%; background: #0b0807; overflow: hidden; }
-    body {
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      color: #e9d9bd;
-    }
-    #sahne { position: fixed; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s; }
-    #sahne.gecis, .yazi.gecis { opacity: 0; }
-    .yazi {
-      position: fixed; left: clamp(20px, 5vw, 64px); bottom: 136px;
-      max-width: 34ch; pointer-events: none; transition: opacity .35s;
-    }
-    h1 {
-      margin: 0 0 .35em; font-weight: 400; letter-spacing: .08em;
-      font-size: clamp(27px, 3.1vw, 42px); color: #f3dfb4; white-space: nowrap;
-    }
-    p { margin: 0; line-height: 1.55; font-size: clamp(14px, 1.3vw, 17px); color: #b9a58a; }
-    .ipucu {
-      position: fixed; right: clamp(20px, 5vw, 64px); bottom: 136px;
-      font-size: 13px; letter-spacing: .06em; color: #7d6d5b; pointer-events: none;
-    }
-    nav { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 12px 20px; }
-    nav div { display: flex; justify-content: center; gap: clamp(2px, 2.4vw, 32px); }
-    #alt { min-height: 46px; }
-    #alt a { font-size: clamp(14px, 1.15vw, 16px); }
-    nav a {
-      color: #a08d74; text-decoration: none; padding: 12px clamp(8px, 1.4vw, 18px);
-      font-size: clamp(15px, 1.3vw, 18px); letter-spacing: .05em; white-space: nowrap;
-      border-top: 1px solid transparent; transition: color .25s, border-color .25s;
-    }
-    nav a:hover { color: #e9d9bd; }
-    nav a:focus-visible { outline: 1px solid #e9d9bd; outline-offset: -2px; }
-    nav a[aria-current] { color: var(--vurgu, #ff7a3c); border-color: currentColor; }
-    @media (max-width: 700px) { .ipucu { display: none; } }
-    #yukleniyor {
-      position: fixed; inset: 0; display: grid; place-items: center;
-      font-size: 14px; letter-spacing: .2em; color: #8a7660; transition: opacity .8s;
-    }
-    #yukleniyor.gizli { opacity: 0; pointer-events: none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lord of the Rings</title>
+<meta name="description" content="Tek Yüzük'ün, üç elf, yedi cüce ve dokuz insan yüzüğünün kaydırarak gezilen 3D hikâyesi. Hayran projesi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Cinzel:wght@500&family=Eagle+Lake&family=IM+Fell+Double+Pica+SC&family=MedievalSharp&display=swap" rel="stylesheet">
+<style>
+  :root { --kemik: #f2e4c9; --kul: #cbb894; --altin: #e2b25a; --kenar: clamp(20px, 5.5vw, 104px); --cikis: cubic-bezier(0.23, 1, 0.32, 1); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: #000; scrollbar-color: #5b4a2e #000; }
+  body { margin: 0; background: #000; color: var(--kemik); font: 500 clamp(1.125rem, 0.98rem + 0.5vw, 1.375rem)/1.5 "Alegreya", "Palatino Linotype", Palatino, serif; }
+  ::selection { background: var(--altin); color: #1a1206; }
+  :focus-visible { outline: 2px solid var(--altin); outline-offset: 4px; border-radius: 2px; }
+  h1, .gizli { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+  #yol { position: relative; height: 1540vh; pointer-events: none; }
+  #yol a { position: absolute; left: 0; width: 1px; height: 1px; }
+  #tuval { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #ust { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+
+  /* anlatım: her halkın adı kendi yazısıyla */
+  .bolum { position: absolute; bottom: clamp(28px, 6.5vh, 72px); width: min(27em, 100vw - 2 * var(--kenar)); opacity: 0; visibility: hidden; text-shadow: 0 1px 2px #000c, 0 2px 18px #000b; }
+  .golge { position: absolute; bottom: 0; width: 56vw; height: 44vh; opacity: 0; }
+  .sol { left: var(--kenar); } .golge.sol { left: 0; background: radial-gradient(ellipse at 0% 100%, #000d 0%, #0009 38%, #0000 72%); }
+  .sag { right: var(--kenar); } .golge.sag { right: 0; background: radial-gradient(ellipse at 100% 100%, #000d 0%, #0009 38%, #0000 72%); }
+  .orta { left: 50%; translate: -50% 0; text-align: center; } .golge.orta { left: 0; translate: none; width: 100%; height: 30vh; background: linear-gradient(to top, #000c 0%, #0008 45%, #0000 100%); }
+  .bolum h2 { margin: 0 0 0.28em; font-weight: 400; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem); line-height: 1.08; color: var(--kemik); }
+  .bolum p { margin: 0; text-wrap: pretty; min-height: 3em; }
+  .bolum strong { font-weight: 500; color: var(--altin); }
+  #b-bir h2 { font-family: "IM Fell Double Pica SC", serif; }
+  #b-elf h2 { font-family: "Eagle Lake", cursive; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.1rem); line-height: 1.3; }
+  #b-cuce h2 { font-family: "MedievalSharp", serif; }
+  #b-insan h2 { font-family: "Cinzel", serif; font-weight: 500; letter-spacing: -0.01em; }
+
+  #ipucu { position: absolute; left: 0; right: 0; bottom: 6vh; margin: 0; text-align: center; color: #8d7a58; opacity: 0; transition: opacity 1.5s; } #ipucu.var { opacity: 1; }
+  #kunye { position: absolute; left: var(--kenar); right: var(--kenar); bottom: 14px; margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--kul); text-shadow: 0 1px 3px #000, 0 0 12px #000; opacity: 0; visibility: hidden; }
+
+  /* üst şerit */
+  #serit { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--kenar) 40px; background: linear-gradient(#000b, #0006 45%, #0000); opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; pointer-events: none; }
+  #serit.var { opacity: 1; visibility: visible; } #serit.var > * { pointer-events: auto; }
+  #serit nav { display: flex; gap: clamp(14px, 2vw, 30px); margin-left: -6px; }
+  #serit a, #ses { padding: 9px 6px; font: 500 1.0625rem/1.3 "Alegreya", serif; color: var(--kul); text-decoration: none; background: none; border: 0; cursor: pointer; text-shadow: 0 1px 4px #000; transition: color .16s var(--cikis); }
+  #serit a[aria-current] { color: var(--kemik); text-decoration: underline; text-decoration-color: var(--altin); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+  #ses { margin-right: -6px; white-space: nowrap; } #ses[aria-pressed="true"] { color: var(--altin); } #serit :active { translate: 0 1px; }
+  @media (hover: hover) { #serit a:hover, #ses:hover { color: #fff; } }
+
+  .tut { position: absolute; border: 0; padding: 0; background: none; transform: translate(-50%, -50%); pointer-events: auto; cursor: grab; touch-action: pan-y; border-radius: 50%; }
+  .tut:active { cursor: grabbing; } .tut[hidden] { display: none; }
+  @media (max-aspect-ratio: 95/100) { .bolum, .bolum.orta { left: var(--kenar); right: var(--kenar); width: auto; translate: none; text-align: left; bottom: max(20px, 3.5vh); } .golge, .golge.sol, .golge.sag, .golge.orta { left: 0; right: 0; width: 100%; height: 46vh; background: linear-gradient(to top, #000e 0%, #000b 42%, #0000 100%); } #serit nav { gap: 10px; } #serit a, #ses { font-size: 1rem; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <canvas id="sahne"></canvas>
-  <div id="yukleniyor">YÜKLENİYOR…</div>
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header id="serit">
+  <nav aria-label="Bölümler"><a href="#tek">Tek Yüzük</a><a href="#elfler">Elfler</a><a href="#cuceler">Cüceler</a><a href="#insanlar">İnsanlar</a></nav>
+  <button id="ses" aria-pressed="false">Sesi aç</button>
+</header>
+<main id="ust">
+  <h1>The Lord of the Rings</h1>
+  <p id="ipucu">Aşağı kaydırın</p>
+  <div class="golge sol" id="g-bir"></div><div class="golge sol" id="g-elf"></div><div class="golge orta" id="g-cuce"></div><div class="golge sag" id="g-insan"></div>
+  <section class="bolum sol" id="b-bir"><h2>Tek Yüzük</h2><p>Sauron onu Hüküm Dağı'nın ateşinde, gizlice dövdü. Soğukken dümdüz bir altın halkadır; ateşe girince yazısı belirir. Öteki bütün yüzüklere hükmetmek için yapıldı.</p></section>
+  <section class="bolum sol" id="b-elf"><h2>Elfler</h2><p id="y-elf" aria-live="polite"></p></section>
+  <section class="bolum orta" id="b-cuce"><h2>Cüceler</h2><p id="y-cuce" aria-live="polite"></p></section>
+  <section class="bolum sag" id="b-insan"><h2>İnsanlar</h2><p id="y-insan" aria-live="polite"></p></section>
+  <p id="kunye">Resmî olmayan, ticari amacı bulunmayan bir hayran projesi. Tolkien Estate, Middle-earth Enterprises ve Amazon ile bağlantısı yoktur. Arka plan görselleri Gemini ile üretildi. Yazıt: Tengwar Annatar (Johan Winge), Glaemscribe (Benjamin Babut).</p>
+  <div id="tutlar"></div>
+</main>
+<div id="yol"><a id="tek" style="top:480vh"></a><a id="elfler" style="top:745vh"></a><a id="cuceler" style="top:1035vh"></a><a id="insanlar" style="top:1330vh"></a></div>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { YUZUKLER, TASLAR, tasYap } from "./yuzukler.js";
+import { sesKur } from "./sesler.js";
+import { sahneleriKur, GURULTU } from "./katmanlar.js";
 
-  <div class="yazi" aria-live="polite">
-    <h1 id="ad">Kor Halka</h1>
-    <p id="metin"></p>
-  </div>
-  <div class="ipucu">Sürükle: döndür · Kaydır: yakınlaş</div>
-  <nav aria-label="Yüzükler">
-    <div id="alt" aria-label="Gruptaki yüzükler"></div>
-    <div id="gruplar"></div>
-  </nav>
+/* ---------- ZAMAN ÇİZELGESİ (birim: ekran boyu kaydırma) ----------
+   Süreleri ve sırayı değiştirmek için yalnızca burası yeter. */
+const Z = {
+  gelis: [0.25, 1.6],     // yüzük karanlıktan döne döne gelir
+  harf: [1.5, 2.3],       // O dışındaki harfler belirir
+  buyume: [2.8, 4.1],     // O büyür, harfler dağılır, alev yükselir
+  birYazi: [4.0, 4.4, 5.3, 5.6],
+  yukari: [5.4, 6.4],     // Tek Yüzük tepeye çıkar
+  elf: [6.0, 8.3],        // elfler gelir / gider
+  cuce: [8.7, 11.3],
+  insan: [11.6, 99],
+  kunye: [13.8, 14.2]
+};
+const METIN = {
+  elf: "Celebrimbor dövdü, Sauron hiç dokunmadı. Savaşmak için değil, korumak ve onarmak için yapıldılar.",
+  cuce: "Yedi cüce beyine verildi. Onları gölgeye çeviremedi, ama içlerindeki altın açlığını büyüttü.",
+  insan: "Krallar, büyücüler ve savaşçılar taktı. Önce güç ve uzun ömür verdi, sonra takanları Nazgûl'e dönüştürdü."
+};
 
-  <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
-  </script>
-  <script type="module">
-    import * as THREE from "three";
-    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-    import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-    import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-    import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
-    import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+const $ = (s) => document.querySelector(s), sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const kis = (x) => Math.min(1, Math.max(0, x)), S = (a, b, x) => { x = kis((x - a) / (b - a)); return x * x * (3 - 2 * x); }, L = (a, b, t) => a + (b - a) * t;
 
-    const canvas = document.getElementById("sahne");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.7;
+// ---------- sahne ----------  (z = 0 düzleminde görünen yükseklik 1 birimdir)
+const cizer = new THREE.WebGLRenderer({ canvas: $("#tuval"), antialias: false }); cizer.toneMapping = THREE.ACESFilmicToneMapping; cizer.toneMappingExposure = 0.85;
+const sahne = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 1, 0.05, 80); kamera.position.z = 0.5 / Math.tan(Math.PI / 12);
+const pmrem = new THREE.PMREMGenerator(cizer), oda = new THREE.Scene(); oda.background = new THREE.Color(0.035, 0.035, 0.04);
+for (const [x, y, z, en, boy, g] of [[3, 5, 3, 3, 3, 9], [-5, 2, 2, 1.6, 5, 7], [1, 3, -5, 5, 1.4, 6], [5, -1, -1, 1.2, 4, 4], [-1, -4, 3, 4, 1.2, 2.5], [0, 1, 6, 1, 4, 3]]) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(en, boy), new THREE.MeshBasicMaterial({ color: new THREE.Color(g, g, g), side: THREE.DoubleSide })); p.position.set(x, y, z); p.lookAt(0, 0, 0); oda.add(p); }
+const kontrast = pmrem.fromScene(oda, 0.02).texture, yumusak = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const ustIsik = new THREE.DirectionalLight(0xffe2c0, 0.9), alevIsik = new THREE.DirectionalLight(0xff5a14, 0), onIsik = new THREE.DirectionalLight(0xffd9a0, 0.5);
+ustIsik.position.set(0.3, 0.8, 0.6); alevIsik.position.set(0, -0.8, 0.5); onIsik.position.set(-0.2, 0.2, 1); sahne.add(ustIsik, alevIsik, onIsik);
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0807);
-    // altın yansımaları için yumuşak stüdyo ortamı
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.4;
+// ---------- arka planlar ----------  (katmanlar.js: uzak, sis, orta, yüzükler, sis, ön)
+const { K, sisler, perde } = sahneleriKur(sahne);
+const kam = { x: 0, y: 0, ix: 0, iy: 0 }, imlec = { x: 0, y: 0 };              // kamera; ix, iy: imlecin yumuşatılmış yeri
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { imlec.x = e.clientX / innerWidth * 2 - 1; imlec.y = 1 - e.clientY / innerHeight * 2; } });
+/* Sahne başına kamera. ara: [belirme, belirme sonu, sönme, sönme sonu]; yolx / yoly: sahne boyunca kameranın kayması;
+   uzak / orta / on: [derinlik (kayma), başlangıç yakınlığı, ilerledikçe yakınlaşma]; odak: dar ekranda uzak görselin ortaya gelen yeri; dar: dar ekranda [orta, ön] yakınlığı */
+const KAMERA = {
+  ates: { ara: [2.95, 4.2, 5.75, 6.35], yolx: [0, 0], yoly: [-0.7, 0.5], uzak: [0.030, 1.30, 0.06], orta: [0.10, 1.12, 0.12], on: [0.26, 1.10, 0.22], kay: [-0.27, 0.03], odak: 0.655, darAc: 0.05, dar: [0.66, 0.70], sis: [0.10, 0.018, 0.006, 0.55, 0.30] },
+  elf: { ara: [5.95, 6.5, 8.7, 9.15], yolx: [0.9, -0.9], yoly: [0.5, -0.2], uzak: [0.045, 1.12, 0.05], orta: [0.12, 1.12, 0.12], on: [0.28, 1.12, 0.22], kay: [0, 0], odak: 0.63, darAc: 0.10, dar: [0.66, 0.86], sis: [0.80, 0.79, 0.72, 0.50, 0.28] },
+  cuce: { ara: [8.75, 9.2, 11.7, 12.15], yolx: [-0.25, 0.25], yoly: [0.3, -0.3], uzak: [0.035, 1.06, 0.14], orta: [0.10, 1.04, 0.10], on: [0.24, 1.08, 0.26], kay: [0, 0], odak: 0.5, darAc: 0.12, dar: [0.74, 0.92], sis: [0.035, 0.050, 0.075, 0.60, 0.40] },
+  insan: { ara: [11.75, 12.25, 90, 99], son: 14.4, yolx: [-0.8, 0.8], yoly: [0.5, -0.2], uzak: [0.045, 1.12, 0.05], orta: [0.12, 1.10, 0.10], on: [0.24, 1.10, 0.10], kay: [0, 0], odak: 0.33, dar: [0.62, 1.0], sis: [0.90, 0.68, 0.42, 0.75, 0.22] } };
+const varlik = {}; let duvar = { x: 0, y: 0, z: 1, ac: 0, dar: false };
+function sahneCiz(t, dt) {
+  const y = 1 - Math.exp(-dt * 3); kam.ix += (imlec.x - kam.ix) * y; kam.iy += (imlec.y - kam.iy) * y; const kap = Math.max(1, oran / 1.77778), dar = oran <= 0.95; let baskin = null, enCok = 0;
+  for (const [ad, c] of Object.entries(KAMERA)) {
+    const [a, b, d, e] = c.ara, o = S(a, b, s) * (1 - S(d, e, s)), q = kis((s - a) / ((c.son ?? e) - a)), cik = c.son ? 0 : S(d - 0.35, e, s), gir = 1 - S(a, b + 0.5, s), k = K[ad]; varlik[ad] = o;
+    if (o < 0.002) { for (const m of Object.values(k)) m.visible = false; continue; }
+    const kx = (sakin ? 0 : L(...c.yolx, q) * (dar ? 0.4 : 1) + Math.sin(t * 0.23) * 0.10) + kam.ix * 0.55, ky = (sakin ? 0 : L(...c.yoly, q) + Math.sin(t * 0.31) * 0.08) + kam.iy * 0.40; if (o > enCok) { enCok = o; baskin = [c, kx, ky, o]; }
+    const yerles = (m, [der, z0, z1], op, ek = 0, z2 = 0) => { const u = m.material.uniforms; m.visible = op > 0.002; u.o.value = op; u.oran.value = oran; u.t.value = t; u.kenar.value = dar && z2 ? 1 : 0; let z = (sakin ? z0 + z1 * 0.5 : z0 + z1 * q + ek) * kap, x = -kx * der, yy = -ky * der * 0.6;
+      if (dar && z2) { z = z2 * (z / z0); yy += -0.5 + z / 2 - 0.02; } else yy = Math.max(-(z - 1) / 2, Math.min((z - 1) / 2, yy)); u.yer.value.set(x, yy, z); return u; };
+    let u = yerles(k.uzak, c.uzak, o); const pay = Math.max(0, u.yer.value.z * 1.77778 - oran) / 2 - 0.01; u.yer.value.x = Math.max(-pay, Math.min(pay, u.yer.value.x + (dar ? (0.5 - c.odak) * u.yer.value.z * 1.77778 : c.kay[0]))); u.yer.value.y += c.kay[1]; u.kam.value.set(kx, ky).multiplyScalar(sakin ? 0 : 0.012);
+    u = yerles(k.orta, c.orta, o, cik * 0.25, c.dar[0]); u.sis.value.set(c.sis[0], c.sis[1], c.sis[2], (ad === "insan" ? 0 : ad === "elf" ? 0.04 : 0.10) + 0.3 * gir);
+    if (ad === "insan" && !dar) u.ac.value = -0.17; if (ad === "cuce") { u.ac.value = (S(8.8, 9.9, s) - 1) * -0.62 + cik * 0.5 + (dar ? 0.27 : 0); const e2 = u.yer.value; duvar = { x: e2.x, y: e2.y, z: e2.z, ac: u.ac.value, dar }; }
+    u = yerles(k.on, c.on, S(a - 0.10, b - 0.18, s) * (1 - S(d - 0.10, e - 0.22, s)), cik * cik * 1.5 + gir * 0.18, dar && ad === "insan" ? 0 : c.dar[1]); u.ac.value = dar ? c.darAc ?? 0 : 0;
+    if (dar && ad === "elf") u.yer.value.y = 0;
+    if (dar && ad === "cuce") u.yer.value.y = 0;
+    if (ad === "ates") for (const [m, op, h2] of [[k.alevArka, o, 0.92], [k.alevOn, o * 0.75, 0.42]]) { const v = m.material.uniforms, ge = S(3.2, 4.6, s), z = h2 * kap; m.visible = ge > 0.01; v.o.value = op * ge; v.oran.value = oran; v.t.value = sakin ? t * 0.3 : t; v.yer.value.set(-kx * 0.12, -0.5 + z / 2 - (1 - ge) * z * 0.6 - 0.02, z); }
+  }
+  sisler.forEach((m, i) => { const u = m.material.uniforms; m.visible = !!baskin; if (!baskin) return; const [c, kx, ky, o] = baskin, d = i ? 0.17 : 0.07; u.o.value = o * c.sis[3] * (i ? 0.38 : 0.85); u.renk.value.setRGB(c.sis[0], c.sis[1], c.sis[2]); u.t.value = sakin ? 0 : t * (i ? 1.8 : 1); u.oran.value = oran; u.yer.value.set(-kx * d + i * 3.7, -ky * d * 0.6); u.orta.value = -c.sis[4] - i * 0.06; });
+  // perde
+  const cift = (a, b, c, d) => S(a, b, s) * (1 - S(c, d, s)), P = [[cift(5.7, 6.2, 6.3, 7.0), 0.56, 0.54, 0.46], [cift(8.35, 8.9, 9.0, 9.6), 0.010, 0.022, 0.042], [cift(11.4, 11.92, 11.98, 12.6), 1.10, 0.86, 0.56]], [o, r, g, bb] = P.reduce((x, y) => (y[0] > x[0] ? y : x)), u = perde.material.uniforms;
+  perde.visible = o > 0.004; u.o.value = o; u.renk.value.setRGB(r, g, bb); u.oran.value = oran; u.t.value = t;
+  return baskin;
+}
 
-    // elf yüzükleri için daha kontrastlı ortam: karanlık oda + parlak paneller
-    const oda = new THREE.Scene(); oda.background = new THREE.Color(0.035, 0.035, 0.04);
-    for (const [x, y, z, en, boy, guc] of [[3, 5, 3, 3, 3, 9], [-5, 2, 2, 1.6, 5, 7], [1, 3, -5, 5, 1.4, 6], [5, -1, -1, 1.2, 4, 4], [-1, -4, 3, 4, 1.2, 2.5], [0, 1, 6, 1.0, 4, 3]]) {
-      const pn = new THREE.Mesh(new THREE.PlaneGeometry(en, boy), new THREE.MeshBasicMaterial({ color: new THREE.Color(guc, guc, guc), side: THREE.DoubleSide }));
-      pn.position.set(x, y, z); pn.lookAt(0, 0, 0); oda.add(pn);
-    }
-    const studyo = scene.environment, kontrastli = pmrem.fromScene(oda, 0.02).texture;
+// düşen yapraklar
+const YN = 46, yaprak = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 0.55, 2, 1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), YN), yv = Array.from({ length: YN }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 1.3 - 0.65, z: Math.random() * 0.9 - 0.5, h: 0.035 + Math.random() * 0.05, f: Math.random() * 6.3, b: 0.007 + Math.random() * 0.009 }));
+{ const k = yaprak.geometry.attributes.position; for (let i = 0; i < k.count; i++) { const x = k.getX(i); if (Math.abs(x) > 0.4) k.setY(i, k.getY(i) * 0.08); else k.setZ(i, 0.12); } yv.forEach((_, i) => yaprak.setColorAt(i, new THREE.Color([0xc8641a, 0xe0a02c, 0xb8471a, 0xd8b84a][i % 4]))); } yaprak.frustumCulled = false; yaprak.visible = false; sahne.add(yaprak); const kukla = new THREE.Object3D();
+function yaprakDus(o, t, dt) { yaprak.visible = o > 0.05; if (!yaprak.visible) return; yv.forEach((y, i) => { if (!sakin) { y.y -= y.h * dt; y.x += (0.030 + 0.045 * Math.sin(t * 0.8 + y.f)) * dt; } if (y.y < -0.68) { y.y = 0.68; y.x = Math.random() * 2.2 - 1.3; } kukla.position.set(y.x * oran * 0.55, y.y, y.z); kukla.rotation.set(t * 0.9 + y.f, y.f * 2 + t * 0.5, Math.sin(t * 1.3 + y.f)); kukla.scale.setScalar(y.b * o); kukla.updateMatrix(); yaprak.setMatrixAt(i, kukla.matrix); }); yaprak.instanceMatrix.needsUpdate = true; }
 
-    // model gerçek boyutunda: ~23 mm = 0.023 birim
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.001, 10);
-    camera.position.set(0.0, 0.028, 0.072);
+// ---------- havada asılı tozlar ----------  (derindekiler küçük ve yavaş, yakındakiler iri ve hızlı)
+const TN = 110, tp = new Float32Array(TN * 3), tz = new Float32Array(TN), toz = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, boy: { value: 1 }, oran: { value: 1 }, o: { value: 0 }, renk: { value: new THREE.Color() }, kam: { value: new THREE.Vector2() } },
+  vertexShader: "attribute float z; varying float a; uniform float t, boy, oran; uniform vec2 kam; void main() { vec2 p = position.xy + vec2(sin(t * 0.21 + position.z * 9.0) * 0.05 + t * 0.006, sin(t * 0.17 + position.z * 5.0) * 0.05 + t * 0.010) * (0.4 + z) - kam * z * 0.22; p = fract(p) - 0.5; a = (0.35 + 0.65 * sin(t * (0.4 + position.z) + position.z * 20.0)) * smoothstep(0.5, 0.40, abs(p.y)) * mix(1.0, 0.35, z); gl_Position = vec4(p * 2.1, 0.0, 1.0); gl_PointSize = boy * mix(0.0022, 0.013, z * z); }",
+  fragmentShader: "varying float a; uniform float o; uniform vec3 renk; void main() { gl_FragColor = vec4(renk, max(a, 0.0) * o * smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5))); }" }));
+for (let i = 0; i < TN; i++) { tp.set([Math.random(), Math.random(), Math.random()], i * 3); tz[i] = Math.random() ** 2; } toz.geometry.setAttribute("position", new THREE.BufferAttribute(tp, 3)); toz.geometry.setAttribute("z", new THREE.BufferAttribute(tz, 1)); toz.frustumCulled = false; toz.renderOrder = 15; sahne.add(toz);
+const TOZ = { ates: [1.6, 0.5, 0.12, 0.5], elf: [1.5, 1.15, 0.55, 0.65], cuce: [0.55, 0.72, 1.0, 0.55], insan: [1.7, 1.2, 0.6, 0.5] };
 
-    const key = new THREE.DirectionalLight(0xffe2c0, 0.7); key.position.set(0.3, 0.5, 0.4); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff9a55, 0.5); rim.position.set(-0.4, 0.1, -0.5); scene.add(rim);
+// ---------- kıvılcım ve közler ----------
+const KN = 420, kp = new Float32Array(KN * 3).fill(99), kv = new Float32Array(KN * 3), ko = new Float32Array(KN), kg = new THREE.BufferGeometry(); kg.setAttribute("position", new THREE.BufferAttribute(kp, 3)); kg.setAttribute("omur", new THREE.BufferAttribute(ko, 1));
+const kivilcim = new THREE.Points(kg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { boy: { value: 1 } },
+  vertexShader: "attribute float omur; varying float o; uniform float boy; void main() { o = omur; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = boy * (0.0016 + 0.0030 * omur); }",
+  fragmentShader: "varying float o; void main() { float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(3.0, 1.1, 0.25) * o, pow(smoothstep(0.5, 0.0, d), 1.6) * step(0.01, o)); }" }));
+kivilcim.frustumCulled = false; sahne.add(kivilcim); let ks = 0;
+const agir = new Float32Array(KN);
+function sac(x, y, z, adet, yon) { for (let i = 0; i < adet; i++) { const k = ks++ % KN, a = (Math.random() - 0.35) * 1.9, h = 0.10 + Math.random() * 0.34; kp.set([x, y, z], k * 3); kv.set([yon * Math.cos(a) * h, Math.sin(a) * h + 0.06, Math.random() * 0.2], k * 3); ko[k] = 0.65 + Math.random() * 0.35; agir[k] = 1.1; } }
+function koz() { const k = ks++ % KN; kp.set([(Math.random() - 0.5) * oran * 1.2, -0.62, -0.25 + Math.random() * 0.7], k * 3); kv.set([(Math.random() - 0.5) * 0.12, 0.22 + Math.random() * 0.4, 0], k * 3); ko[k] = 1; agir[k] = -0.12; }
 
-    const onIsik = new THREE.DirectionalLight(0xffd9a0, 0); onIsik.position.set(-0.15, 0.25, 0.9); scene.add(onIsik);
+// ---------- yüzükler ----------
+const grup = (g) => Object.keys(YUZUKLER).filter((k) => YUZUKLER[k].grup === g), draco = new DRACOLoader(), yukleyici = new GLTFLoader();
+draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/"); yukleyici.setDRACOLoader(draco);
+// yerleşim: [x (yarım genişliğin oranı), y, boy]; dikey ekranda boy ve x genişliğe göre
+const YATAY = {
+  elf: { "narya": [-0.47, 0.03, 0.29], "nenya": [-0.155, -0.03, 0.34], "vilya": [0.16, 0.03, 0.29] },
+  cuce: { "cuce-4": [0, 0.035, 0.36], "cuce-3": [-0.30, 0.175, 0.17], "cuce-5": [0.30, 0.175, 0.17], "cuce-1": [-0.41, 0.015, 0.17], "cuce-7": [0.41, 0.015, 0.17], "cuce-2": [-0.29, -0.14, 0.17], "cuce-6": [0.29, -0.14, 0.17] },
+  insan: { "insan-8": [0, -0.055, 0.22], "insan-3": [-0.30, -0.065, 0.18], "insan-7": [0.30, -0.065, 0.18], "insan-1": [-0.58, -0.045, 0.16], "insan-6": [0.58, -0.045, 0.16], "insan-2": [-0.155, 0.135, 0.145], "insan-9": [0.155, 0.135, 0.145], "insan-4": [-0.45, 0.145, 0.145], "insan-5": [0.45, 0.145, 0.145] } };
+const DIKEY = {
+  elf: { "nenya": [0, 0.12, 0.62], "narya": [-0.47, -0.14, 0.52], "vilya": [0.47, -0.14, 0.52] },
+  cuce: { "cuce-4": [0, 0.10, 0.62], "cuce-1": [-0.62, -0.10, 0.27], "cuce-2": [0, -0.12, 0.27], "cuce-3": [0.62, -0.10, 0.27], "cuce-5": [-0.62, -0.24, 0.27], "cuce-6": [0, -0.26, 0.27], "cuce-7": [0.62, -0.24, 0.27] },
+  insan: Object.fromEntries(["insan-1", "insan-2", "insan-3", "insan-4", "insan-8", "insan-5", "insan-6", "insan-7", "insan-9"].map((k, i) => [k, [((i % 3) - 1) * 0.62, 0.13 - Math.floor(i / 3) * 0.165, k === "insan-8" ? 0.30 : 0.27]])) };
+const yukle = async (dosya, kalan = 3) => { try { return await yukleyici.loadAsync(dosya); } catch (e) { if (!kalan) throw e; await new Promise((r) => setTimeout(r, 700 * (4 - kalan))); return yukle(dosya, kalan - 1); } };      // bağlantı koparsa yeniden dener
+const Y = {}; let tek = null, kor = null; const altin = new THREE.Color(1, 0.71, 0.29), komur = new THREE.Color(0.2, 0.012, 0);
+function hazirla(k, gltf) {
+  const ic = gltf.scene, kutu = new THREE.Box3().setFromObject(ic), orta = kutu.getCenter(new THREE.Vector3()), b = kutu.getSize(new THREE.Vector3()), taslar = [];
+  ic.position.sub(orta); const donen = new THREE.Group(), dis = new THREE.Group(); donen.add(ic); dis.add(donen); dis.visible = false; sahne.add(dis);
+  ic.traverse((o) => { if (!o.isMesh) return; if (o.material.name === "Kor") { kor = o; o.material.transparent = true; } else if (TASLAR[o.material.name]) taslar.push(o);
+    if (o.material.isMeshStandardMaterial) { o.material.envMap = k === "kor-halka" ? yumusak : kontrast; o.material.envMapIntensity = { tek: 0.55, cuce: 1.25, insan: 1.05, elf: 1 }[YUZUKLER[k].grup]; } });
+  taslar.forEach((o) => tasYap(o, TASLAR[o.material.name]));
+  return { dis, donen, olcek: 1 / Math.max(b.x, b.y, b.z), a: 0, v: 0, faz: Math.random() * 6, vurgu: 0 };
+}
+yukle(YUZUKLER["kor-halka"].dosya).then((g) => { tek = hazirla("kor-halka", g); return Promise.all([...grup("elf"), ...grup("cuce"), ...grup("insan")].map((k) => yukle(YUZUKLER[k].dosya).then((g) => { Y[k] = hazirla(k, g); }))); }).catch((e) => console.error("Model yüklenemedi", e));
 
-    const controls = new OrbitControls(camera, canvas);
-    controls.enableDamping = true;
-    controls.enablePan = false;
-    controls.minDistance = 0.035;
-    controls.maxDistance = 0.16;
-    controls.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    controls.autoRotateSpeed = 1.2;
-    controls.target.set(0, 0, 0);
+// ---------- kazan cüceler ----------  dört pozluk çizim; [görseldeki x, y (px), boy, yön]
+const SEKI = [[318, 588, 0.172, -1], [212, 300, 0.128, -1], [1030, 588, 0.172, 1], [1118, 300, 0.128, 1]], kareDoku = new THREE.TextureLoader().load("arkaplan/katman/cuce-kazici.webp"); kareDoku.colorSpace = THREE.SRGBColorSpace;
+const kazicilar = SEKI.map((k, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, uniforms: { d: { value: kareDoku }, kare: { value: 0 }, o: { value: 0 }, isik: { value: 1 } }, vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: "varying vec2 u; uniform sampler2D d; uniform float kare, o, isik; void main() { vec4 c = texture2D(d, vec2((u.x + kare) * 0.25, u.y)); gl_FragColor = vec4(pow(c.rgb, vec3(1.12)) * vec3(1.0, 0.86, 0.72) * isik, c.a * o); }" })); m.visible = false; m.renderOrder = -1; m.frustumCulled = false; sahne.add(m); return { m, k, sure: 1.75 + ((i * 37) % 10) * 0.06, faz: i * 0.31, once: 0 }; });
+function kaz(o, t) {
+  for (const c of kazicilar) { const q = c.m.material.uniforms, [px, py, b, yon] = c.k; c.m.visible = o > 0.02; if (!c.m.visible) continue; const D = duvar, g = D.z * 1.77778, u = px / 1344, taraf = u < 0.5 ? -1 : 1;
+    const x = D.dar ? (taraf < 0 ? -oran / 2 + D.x - D.ac + u * g : oran / 2 + D.x + D.ac - (1 - u) * g) : D.x + taraf * D.ac + (u - 0.5) * g, y = D.y + (0.5 - py / 756) * D.z, B = b * D.z, W = B * 400 / 570;
+    const p = sakin ? 0.1 : (t / c.sure + c.faz) % 1, kare = p < 0.26 ? 0 : p < 0.40 ? 1 : p < 0.66 ? 2 : p < 0.90 ? 3 : 0, vur = p >= 0.66 && p < 0.74 ? 1 - (p - 0.66) / 0.08 : 0, kalk = kare === 2 ? S(0.40, 0.60, p) : 0;
+    q.kare.value = kare; q.o.value = o; q.isik.value = 1.7 + vur * 1.2; c.m.position.set(x + yon * W * 0.0875 + yon * vur * B * 0.015, y + B / 2 * (1 + kalk * 0.02 - vur * 0.02) - B * 0.012, 0); c.m.scale.set(W * yon, B * (1 + kalk * 0.02 - vur * 0.02), 1);
+    if (p >= 0.66 && c.once < 0.66 && o > 0.6 && !sakin) { const gu = 0.5 + Math.random() * 0.5; sac(x + yon * B * 0.40, y + B * 0.27, 0.02, 5 + gu * 7, -yon); ses?.kazma(taraf * 0.75, gu); K.cuce.orta.material.uniforms.vurus.value = 1; } c.once = p; }
+  K.cuce.orta.material.uniforms.vurus.value *= 0.88; }
 
-    // 1. geçiş: altın siyaha boyanır, yalnızca kor yazıt ışır
-    const korComposer = new EffectComposer(renderer);
-    korComposer.renderToScreen = false;
-    korComposer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.35, 0.0);   // güç, yayılma, eşik
-    korComposer.addPass(bloom);
+// ---------- başlık: altın kabartma ----------
+const FONT = '"IM Fell Double Pica SC", "Times New Roman", serif', yaziTuval = document.createElement("canvas"), yaziDoku = new THREE.CanvasTexture(yaziTuval); yaziDoku.generateMipmaps = false; yaziDoku.minFilter = THREE.LinearFilter;
+const baslik = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { d: { value: yaziDoku }, px: { value: new THREE.Vector2() }, ac: { value: 0 }, o: { value: 1 }, kalin: { value: 1 } }, vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: `varying vec2 u; uniform sampler2D d; uniform vec2 px; uniform float ac, o, kalin; ${GURULTU}
+    vec2 P; float m(vec2 q) { vec2 a = q / px / kalin; q += px * kalin * (vec2(fbm(a * 0.20), fbm(a * 0.20 + 9.0)) - 0.48) * 4.2 + px * kalin * (vec2(n(a * 0.75), n(a * 0.75 + 5.0)) - 0.5) * 1.7; return texture2D(d, q).a; }      // kenarlar aşınık
+    float yuk(vec2 q) { float s = 0.0; for (int i = 0; i < 12; i++) { float a = float(i) * 2.399, r = sqrt(float(i) + 0.5) * 2.1; s += m(q + px * kalin * r * vec2(cos(a), sin(a))); } return s / 12.0; }
+    void main() { float a = m(u); if (a < 0.02) discard; vec2 e = px * kalin * 2.2; float y = yuk(u), gx = yuk(u + vec2(e.x, 0.0)) - y, gy = yuk(u + vec2(0.0, e.y)) - y; vec2 b = u / px / kalin;
+      float doku = fbm(b * vec2(0.09, 0.035) + 3.0), cizik = fbm(b * vec2(0.5, 0.06)); vec3 N = normalize(vec3(-gx * 3.4, -gy * 3.4, 0.62) + vec3(cizik - 0.5, doku - 0.5, 0.0) * 0.45), I = normalize(vec3(-0.45, 0.75, 0.55));
+      float k = max(dot(N, I), 0.0), sp = pow(max(dot(reflect(-I, N), vec3(0, 0, 1)), 0.0), 14.0); vec3 r = mix(vec3(0.085, 0.030, 0.006), vec3(0.78, 0.43, 0.095), k * (0.62 + 0.55 * doku)) + vec3(1.0, 0.72, 0.30) * sp * 0.75;
+      r *= 0.42 + 0.58 * smoothstep(0.42, 0.95, y); float acik = smoothstep(0.0, 0.22, ac * 1.22 - u.x); gl_FragColor = vec4(r * 1.25, smoothstep(0.35, 0.62, a) * o * acik); }` })); baslik.visible = false; baslik.renderOrder = 5; sahne.add(baslik);
+function baslikYaz() {                    // logodaki düzen: iri L, R, S; üst üste küçük sözcükler; O'nun yeri boş
+  const c = yaziTuval.getContext("2d"), dar = oran <= 0.95, B = dar ? 300 : 230, w = (y, b) => { c.font = `${b}px ${FONT}`; return c.measureText(y).width; }; const L_ = []; let x = 40, o_, en_, boy_;
+  c.font = `${B}px ${FONT}`; const buyuk = c.measureText("D").actualBoundingBoxAscent, od = buyuk * 1.10, ekle = (y, b, tx, ty) => L_.push([y, b, tx, ty]);
+  const LORD = (x0, ty) => { let q = x0; ekle("L", B * 1.52, q, ty + B * 0.17); q += w("L", B * 1.52) - B * 0.10; o_ = [q + od / 2, ty - buyuk / 2]; q += od + B * 0.02; ekle("RD", B, q, ty); return q + w("RD", B); };
+  const RINGS = (x0, ty) => { let q = x0; ekle("R", B * 1.52, q, ty + B * 0.17); q += w("R", B * 1.52) - B * 0.08; ekle("ING", B, q, ty); q += w("ING", B) - B * 0.02; ekle("S", B * 1.36, q, ty + B * 0.20); return q + w("S", B * 1.36); };
+  if (dar) { const e1 = LORD(40, 420), e2 = RINGS(40, 900); en_ = Math.max(e1, e2) + 40; const f = (en_ - 40 - e1) / 2; L_.slice(0, 2).forEach((l) => { l[2] += f; }); o_[0] += f; ekle("THE", B * 0.40, o_[0] - od * 0.2, 420 - B * 0.92); const k = w("OF THE", B * 0.46); ekle("OF THE", B * 0.46, (en_ - k) / 2, 420 + B * 0.60); boy_ = 1010; }
+  else { x = LORD(40, 330); ekle("THE", B * 0.40, o_[0] - od * 0.42, 330 - B * 0.86); const k = B * 0.47, a = w("THE", k); x += B * 0.05; ekle("OF", k, x + (a - w("OF", k)) / 2, 330 - B * 0.36); ekle("THE", k, x, 330); x += a + B * 0.02; en_ = RINGS(x, 330) + 40; boy_ = 460; }
+  yaziTuval.width = Math.ceil(en_); yaziTuval.height = boy_; c.fillStyle = "#fff"; for (const [y, b, tx, ty] of L_) { c.font = `${b}px ${FONT}`; c.fillText(y, tx, ty); } yaziDoku.dispose(); yaziDoku.needsUpdate = true;
+  const W = oran * (dar ? 0.90 : 0.88), H = W * boy_ / en_, k = Math.min(1, 0.8 / H); baslik.userData = { w: W * k, h: H * k }; baslik.material.uniforms.px.value.set(1 / en_, 1 / boy_);
+  O = { b: od / en_ * W * k, x: (o_[0] / en_ - 0.5) * W * k, y: (0.5 - o_[1] / boy_) * H * k };
+}
 
-    // 2. geçiş: normal sahne + yazıtın ışıması
-    const composer = new EffectComposer(renderer);
-    composer.renderTarget1.samples = composer.renderTarget2.samples = 4;   // kenar yumuşatma
-    composer.addPass(new RenderPass(scene, camera));
-    const mix = new ShaderPass(new THREE.ShaderMaterial({
-      uniforms: { baseTexture: { value: null }, korTexture: { value: korComposer.renderTarget2.texture }, korGucu: { value: 1 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: "uniform sampler2D baseTexture, korTexture; uniform float korGucu; varying vec2 vUv; void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(korTexture, vUv).rgb * korGucu, 0.0); }"
-    }), "baseTexture");
-    mix.needsSwap = true;
-    composer.addPass(mix);
-    composer.addPass(new OutputPass());
+// ---------- yazıtın ışıması ----------
+const hedef = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), korC = new EffectComposer(cizer), ana = new EffectComposer(cizer, hedef()); korC.renderToScreen = false;
+korC.addPass(new RenderPass(sahne, kamera)); korC.addPass(new UnrealBloomPass(new THREE.Vector2(4, 4), 0.55, 0.45, 0)); ana.addPass(new RenderPass(sahne, kamera));
+const mix = new ShaderPass(new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: korC.renderTarget2.texture }, g: { value: 0 } }, vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: "uniform sampler2D a, b; uniform float g; varying vec2 u; void main() { gl_FragColor = texture2D(a, u) + vec4(texture2D(b, u).rgb * g, 0.0); }" }), "a"); ana.addPass(mix); ana.addPass(new OutputPass());
+const film = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, oran: { value: 1 }, guc: { value: 0 } }, vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",      // film greni ve köşe kararması
+  fragmentShader: "uniform sampler2D tDiffuse; uniform float t, oran, guc; varying vec2 u; float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } void main() { vec3 c = texture2D(tDiffuse, u).rgb; vec2 p = (u - 0.5) * vec2(min(oran, 1.6), 1.0); c *= 1.0 - guc * 0.55 * smoothstep(0.35, 1.0, length(p)); float g = h(gl_FragCoord.xy + floor(t * 24.0) * 17.0) - 0.5; c += g * 0.050 * guc * (1.0 - 0.6 * dot(c, vec3(0.33))); gl_FragColor = vec4(c, 1.0); }" }); ana.addPass(film);
+const siyah = new THREE.MeshBasicMaterial({ color: 0 });
 
-    const draco = new DRACOLoader();
-    draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
-    const loader = new GLTFLoader();
-    loader.setDRACOLoader(draco);
+// ---------- ölçüler ----------
+let kalite = 2, en = 1, boy = 1, oran = 1, O = { x: 0, y: 0, b: 0.2 };
+function boyutla() {
+  en = document.documentElement.clientWidth; boy = innerHeight; oran = en / boy; const dp = Math.min(devicePixelRatio, kalite);
+  cizer.setPixelRatio(dp); cizer.setSize(en, boy, false); ana.setPixelRatio(dp); ana.setSize(en, boy); korC.setPixelRatio(dp / 2); korC.setSize(en, boy); mix.uniforms.b.value = korC.renderTarget2.texture;
+  kamera.aspect = oran; kamera.updateProjectionMatrix(); film.uniforms.oran.value = toz.material.uniforms.oran.value = oran; toz.material.uniforms.boy.value = boy * dp; kivilcim.material.uniforms.boy.value = boy * dp * 1.8;
+  baslikYaz();
+}
+addEventListener("resize", boyutla); boyutla(); document.fonts.load(`100px ${FONT}`, "LORD").then(boyutla);
 
-    // ---------- yüzükler: metin, renk ve ışık ayarları buradan değişir ----------
-    const GRUPLAR = {          // ortam = yansıma gücü, on = önden gelen sıcak ışık
-      tek:  { ad: "Tek Yüzük", ortam: 0.4, on: 0 },
-      elf:  { ad: "Elfler",    ortam: 0.9, on: 0 },
-      cuce: { ad: "Cüceler",   ortam: 1.15, on: 1.1 },
-      insan: { ad: "İnsanlar", ortam: 0.95, on: 0.35 }
-    };
-    const YUZUKLER = {
-      "kor-halka": { grup: "tek", ad: "Kor Halka", dosya: "kor_halka.glb?v=2", vurgu: "#ff7a3c", kontur: 0xff9a55, egim: [0.35, 0], y: 0, uzaklik: 0.077,
-        metin: "Közde dövüldü, gölgede saklandı. İçinde ve dışında, yalnızca ateşte beliren bir yazıt taşır." },
-      "narya": { grup: "elf", ad: "Narya", dosya: "narya.glb?v=2", vurgu: "#ff5a4d", kontur: 0xff9a55, egim: [0.3, -0.65], y: -0.003, uzaklik: 0.086,
-        metin: "Ateş Yüzüğü. Yakut taşlı elf yüzüğünü önce Círdan korudu, sonra Gandalf'a emanet etti." },
-      "nenya": { grup: "elf", ad: "Nenya", dosya: "nenya.glb", vurgu: "#bcd8f2", kontur: 0x9cc4ff, egim: [0.3, -0.65], y: -0.002, uzaklik: 0.086,
-        metin: "Su Yüzüğü. Mithrilden dövülmüş, beyaz taşlı bu yüzüğü Lothlórien'de Galadriel taşıdı." },
-      "vilya": { grup: "elf", ad: "Vilya", dosya: "vilya.glb?v=3", vurgu: "#7fa6ff", kontur: 0xffb070, egim: [0.3, -0.65], y: -0.003, uzaklik: 0.086,
-        metin: "Hava Yüzüğü. Üç elf yüzüğünün en güçlüsü; Gil-galad'dan Elrond'a geçti." },
-      "cuce-1": { grup: "cuce", kisa: "I", ad: "Cüce Yüzüğü I", dosya: "dwarf_1.glb", vurgu: "#4fd3a0", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Yan yana üç zümrüt piramit, dağ sırasını andıran altın bir çerçevenin içinde." },
-      "cuce-2": { grup: "cuce", kisa: "II", ad: "Cüce Yüzüğü II", dosya: "dwarf_2.glb", vurgu: "#ff6a5a", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Çerçeveli iri bir yakut, iki yanında ikişer küçük taş; halkanın kenarında üçgen örgü." },
-      "cuce-3": { grup: "cuce", kisa: "III", ad: "Cüce Yüzüğü III", dosya: "dwarf_3.glb", vurgu: "#a9d8b8", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Dört ucu sivri altın bir piramit; ortasında yeşile çalan dumanlı taş, çevresinde küçük pırlantalar." },
-      "cuce-4": { grup: "cuce", kisa: "IV", ad: "Cüce Yüzüğü IV", dosya: "dwarf_4.glb", vurgu: "#6fb4ff", kontur: 0xffb070, egim: [0.3, -0.5], y: -0.006, uzaklik: 0.104,
-        metin: "Kaya gibi yontulmuş mavi bir taş, beşgen başlı pençeler ve oymalı köşeli omuzlar." },
-      "cuce-5": { grup: "cuce", kisa: "V", ad: "Cüce Yüzüğü V", dosya: "dwarf_5.glb", vurgu: "#c08cff", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Yıldız gibi iç içe geçen altın kareler, ortasında yuvarlak bir ametist." },
-      "cuce-6": { grup: "cuce", kisa: "VI", ad: "Cüce Yüzüğü VI", dosya: "dwarf_6.glb", vurgu: "#cfd05a", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Altıgen piramit kesimli zeytin yeşili taş; zikzak oymalı çubuklarla bölünmüş altın omuzlar." },
-      "cuce-7": { grup: "cuce", kisa: "VII", ad: "Cüce Yüzüğü VII", dosya: "dwarf_7.glb", vurgu: "#58cfe0", kontur: 0xffb070, egim: [0.55, -0.5], y: -0.003, uzaklik: 0.09,
-        metin: "Turkuaz bir taşın üstüne katlanan altın kapaklar ve mazgal gibi tırtıklı kalın bir halka." },
-      "insan-1": { grup: "insan", kisa: "I", ad: "İnsan Yüzüğü I", dosya: "man_1.glb", vurgu: "#9fe05a", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Yaprak biçimli yeşil bir taş, çevresine dal gibi sarılan gümüş kollar." },
-      "insan-2": { grup: "insan", kisa: "II", ad: "İnsan Yüzüğü II", dosya: "man_2.glb", vurgu: "#ff6a5a", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Üst üste üç ince gümüş halka ve onları birleştiren yuvarlak kırmızı taş." },
-      "insan-3": { grup: "insan", kisa: "III", ad: "İnsan Yüzüğü III", dosya: "man_3.glb", vurgu: "#ff5a50", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "İri oval bir yuvada koyu kırmızı taş; arkada birbirini çaprazlayan iki kol." },
-      "insan-4": { grup: "insan", kisa: "IV", ad: "İnsan Yüzüğü IV", dosya: "man_4.glb", vurgu: "#6f94ff", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Halka boyunca yan yana dizilmiş üç lacivert dikdörtgen taş." },
-      "insan-5": { grup: "insan", kisa: "V", ad: "İnsan Yüzüğü V", dosya: "man_5.glb", vurgu: "#ff8a52", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "İnce bir halkanın V tepesinde küçük, kiremit rengi eşkenar dörtgen taş." },
-      "insan-6": { grup: "insan", kisa: "VI", ad: "İnsan Yüzüğü VI", dosya: "man_6.glb", vurgu: "#a6e052", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Oval yeşil taş; koyu yan panellerde altın alev motifi." },
-      "insan-7": { grup: "insan", kisa: "VII", ad: "İnsan Yüzüğü VII", dosya: "man_7.glb", vurgu: "#d5e6f5", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Sekiz tırnakla tutulan tek, berrak yuvarlak taş ve sivri uçlu omuzlar." },
-      "insan-8": { grup: "insan", kisa: "VIII", ad: "İnsan Yüzüğü VIII", dosya: "man_8.glb", vurgu: "#d8d4c8", kontur: 0xb8d0ff, egim: [0.12, 0.13], y: -0.0005, uzaklik: 0.092,
-        metin: "Taç biçiminde bir yüzük: on iki sivri kol, her birinin ucunda yonca." },
-      "insan-9": { grup: "insan", kisa: "IX", ad: "İnsan Yüzüğü IX", dosya: "man_9.glb", vurgu: "#6f94ff", kontur: 0xb8d0ff, egim: [0.35, -0.6], y: -0.002, uzaklik: 0.086,
-        metin: "Altın yuvada kare lacivert taş, halkayı saran noktalı örgü." }
-    };
-    // taşlar: sogurma = her renk kanalının taş içinde ne kadar emildiği (r, g, b), parlaklik = genel ışık
-    const TASLAR = {
-      AcikYesil:   { sogurma: [0.95, 0.12, 2.6], kirilma: 1.6, parlaklik: 1.4 },
-      KoyuKirmizi: { sogurma: [0.35, 3.0, 2.8], kirilma: 1.77, parlaklik: 1.4 },
-      Lacivert:    { sogurma: [2.9, 2.1, 0.45], kirilma: 1.6, parlaklik: 1.4 },
-      Kiremit:     { sogurma: [0.12, 2.0, 2.8], kirilma: 1.65, parlaklik: 1.4 },
-      Dumanli:   { sogurma: [0.58, 0.17, 0.42], kirilma: 1.55, parlaklik: 1.5 },
-      Zumrut:    { sogurma: [3.2, 0.62, 1.15], kirilma: 1.58, parlaklik: 1.3 },
-      YakutKoyu: { sogurma: [0.18, 2.8, 2.6], kirilma: 1.77, parlaklik: 1.3 },
-      Turuncu:   { sogurma: [0.06, 0.95, 2.8], kirilma: 1.65, parlaklik: 1.3 },
-      SafirKoyu: { sogurma: [2.6, 0.85, 0.14], kirilma: 1.77, parlaklik: 1.6 },
-      Ametist:   { sogurma: [0.65, 2.2, 0.30], kirilma: 1.55, parlaklik: 1.5 },
-      Peridot:   { sogurma: [0.42, 0.45, 2.4], kirilma: 1.6, parlaklik: 1.3 },
-      Turkuaz:   { sogurma: [2.2, 0.45, 0.28], kirilma: 1.7, parlaklik: 1.5 },
-      Yakut: { sogurma: [0.10, 2.6, 2.2], kirilma: 1.77, parlaklik: 1.5 },
-      Safir: { sogurma: [2.6, 1.35, 0.08], kirilma: 1.77, parlaklik: 1.7 },
-      Elmas: { sogurma: [0.10, 0.05, 0.02], kirilma: 2.2, parlaklik: 2.6 }
-    };
-    // Işını taşın düzlem yüzeyleri arasında kırıp yansıtır (taş dışbükey olduğu için yüzey listesi yeter)
-    function tasYap(mesh, t) {
-      const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry, k = g.attributes.position;
-      g.computeBoundingSphere();
-      const m = g.boundingSphere.center, R = g.boundingSphere.radius, yuzler = [];
-      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
-      for (let i = 0; i < k.count; i += 3) {
-        [a, b, c].forEach((v, q) => v.fromBufferAttribute(k, i + q).sub(m).divideScalar(R));
-        n.copy(b).sub(a).cross(c.clone().sub(a));
-        if (n.length() < 1e-5) continue;
-        n.normalize(); let d = n.dot(a); if (d < 0) { n.negate(); d = -d; }
-        if (!yuzler.some((y) => y.x * n.x + y.y * n.y + y.z * n.z > 0.9992)) yuzler.push(new THREE.Vector4(n.x, n.y, n.z, d));
-      }
-      mesh.material = new THREE.ShaderMaterial({
-        defines: { YUZ: yuzler.length },
-        uniforms: { yuzler: { value: yuzler }, merkez: { value: m.clone() }, R: { value: R }, sogurma: { value: new THREE.Vector3(...t.sogurma) },
-          kirilma: { value: t.kirilma }, parlaklik: { value: t.parlaklik } },
-        vertexShader: `
-          uniform vec3 merkez; uniform float R; varying vec3 vP; varying vec3 vKam;
-          void main() {
-            vP = (position - merkez) / R;
-            vKam = ((inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz - merkez) / R;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }`,
-        fragmentShader: `
-          uniform vec4 yuzler[YUZ]; uniform vec3 sogurma; uniform float kirilma, parlaklik; uniform mat4 modelMatrix;
-          varying vec3 vP; varying vec3 vKam;
-          float isik(vec3 d, vec3 l, float k) { return pow(max(dot(d, normalize(l)), 0.0), k); }
-          vec3 ortam(vec3 yerel) {                    // stüdyo: loş oda + birkaç yumuşak lamba
-            vec3 d = normalize(mat3(modelMatrix) * yerel);
-            float s = 0.05 + 0.30 * smoothstep(-0.3, 1.0, d.y);
-            s += 3.0 * isik(d, vec3(0.5, 0.8, 0.5), 30.0) + 2.2 * isik(d, vec3(-0.8, 0.5, 0.3), 24.0);
-            s += 1.6 * isik(d, vec3(0.1, 0.6, -0.9), 18.0) + 1.3 * isik(d, vec3(0.9, -0.1, -0.3), 26.0);
-            s += 1.1 * isik(d, vec3(-0.4, -0.7, 0.5), 20.0) + 0.9 * isik(d, vec3(0.3, 0.1, 1.0), 40.0);
-            return vec3(s);
-          }
-          float fresnel(float c, float f0) { return f0 + (1.0 - f0) * pow(1.0 - clamp(c, 0.0, 1.0), 5.0); }
-          void main() {
-            vec3 v = normalize(vP - vKam), n = normalize(cross(dFdx(vP), dFdy(vP)));
-            if (dot(n, v) > 0.0) n = -n;
-            float f0 = pow((kirilma - 1.0) / (kirilma + 1.0), 2.0), F = fresnel(-dot(v, n), f0);
-            vec3 renk = F * ortam(reflect(v, n)), gecen = vec3(1.0 - F), p = vP, d = refract(v, n, 1.0 / kirilma);
-            for (int s = 0; s < 5; s++) {
-              float t = 1e3; vec3 q = -d;
-              for (int i = 0; i < YUZ; i++) {
-                float h = dot(yuzler[i].xyz, d);
-                if (h > 1e-4) { float u = max((yuzler[i].w - dot(yuzler[i].xyz, p)) / h, 0.0); if (u < t) { t = u; q = yuzler[i].xyz; } }
-              }
-              p += d * t; gecen *= exp(-sogurma * t);
-              vec3 dis = refract(d, -q, kirilma);
-              if (dot(dis, dis) > 0.0) {
-                float f = fresnel(dot(dis, q), f0);
-                renk += gecen * (1.0 - f) * ortam(dis); gecen *= f;
-              }
-              d = reflect(d, q);
-            }
-            renk += gecen * ortam(d);
-            gl_FragColor = vec4(renk * parlaklik, 1.0);
-          }`
-      });
-    }
+// ---------- yüzüklere dokunma ----------
+const tutlar = {}; let secili = null, suruk = null;
+for (const g of ["elf", "cuce", "insan"]) for (const k of grup(g)) { const b = document.createElement("button"); b.className = "tut"; b.hidden = true; b.setAttribute("aria-label", YUZUKLER[k].ad + ". " + YUZUKLER[k].metin); $("#tutlar").append(b); tutlar[k] = b;
+  const sec = () => { secili = k; { const ad = document.createElement("strong"); ad.textContent = YUZUKLER[k].ad + ". "; $("#y-" + g).replaceChildren(ad, YUZUKLER[k].metin); } }, birak = () => { if (secili === k) { secili = null; $("#y-" + g).textContent = METIN[g]; } };
+  b.addEventListener("pointerenter", sec); b.addEventListener("focus", sec); b.addEventListener("click", sec); b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") birak(); }); b.addEventListener("blur", birak);
+  b.addEventListener("pointerdown", (e) => { suruk = { k, x: e.clientX }; }); $("#y-" + g).textContent = METIN[g]; }
+// Tek Yüzük: yatay sürükleme döndürür, dikey sürükleme eğer
+const TEK_HIZ = 0.05;                      // kendi kendine dönüş (radyan / saniye)
+const tekTut = document.createElement("button"); tekTut.className = "tut"; tekTut.hidden = true; tekTut.setAttribute("aria-label", "Tek Yüzük. Döndürmek için sürükleyin ya da sağ ve sol ok tuşlarını kullanın."); $("#tutlar").prepend(tekTut);
+tekTut.addEventListener("pointerdown", (e) => { suruk = { k: "kor-halka", x: e.clientX, y: e.clientY }; });
+tekTut.addEventListener("keydown", (e) => { const y = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (y && tek) { tek.v = y * 0.03; e.preventDefault(); } });
+const tutulan = (k) => (k === "kor-halka" ? tek : Y[k]);
+addEventListener("pointermove", (e) => { const m = suruk && tutulan(suruk.k); if (!m) return; const dx = e.clientX - suruk.x; m.a += dx * 0.009; m.v = dx * 0.004; suruk.x = e.clientX; suruk.an = performance.now();
+  if (suruk.k === "kor-halka") { m.egim = Math.min(0.85, Math.max(-0.60, (m.egim ?? 0) + (e.clientY - suruk.y) * 0.006)); suruk.y = e.clientY; } });
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { const m = suruk && tutulan(suruk.k); if (m && performance.now() - (suruk.an ?? 0) > 80) m.v = 0; suruk = null; });      // durup bırakınca savrulmaz
 
-    const siyah = new THREE.MeshBasicMaterial({ color: 0x000000 });
-    const arkaPlan = scene.background, siyahPlan = new THREE.Color(0x000000);
-    const durum = document.getElementById("yukleniyor"), yazi = document.querySelector(".yazi");
-    const bekle = (ms) => new Promise((ok) => setTimeout(ok, ms));
-    const hazir = {};          // anahtar → yükleme sözü (her model bir kez iner)
-    let kor = null, altinlar = [], sahnedeki = null, istek = 0;
 
-    function yukle(anahtar) {
-      const y = YUZUKLER[anahtar];
-      return hazir[anahtar] ??= loader.loadAsync(y.dosya).then((gltf) => {
-        const model = gltf.scene, v = { model, kor: null, altinlar: [] }, taslar = [];
-        model.rotation.set(y.egim[0], y.egim[1], 0); model.position.y = y.y;
-        model.traverse((o) => {
-          if (!o.isMesh) return;
-          if (o.material.name === "Kor") v.kor = o.material;
-          else if (TASLAR[o.material.name]) taslar.push(o);
-          else v.altinlar.push({ mesh: o, malzeme: o.material });
-        });
-        taslar.forEach((o) => tasYap(o, TASLAR[o.material.name]));
-        return v;
-      }).catch((e) => { delete hazir[anahtar]; throw e; });
-    }
+// ---------- ses ----------
+let ses = null, acik = false;
+$("#ses").addEventListener("click", () => { acik = !acik; if (!ses) ses = sesKur(); ses.c.resume(); ses.sessiz(!acik); $("#ses").textContent = acik ? "Sesi kapat" : "Sesi aç"; $("#ses").setAttribute("aria-pressed", acik); });
+document.addEventListener("visibilitychange", () => { if (ses) document.hidden ? ses.c.suspend() : ses.c.resume(); });
+setTimeout(() => { if (scrollY < 10) $("#ipucu").classList.add("var"); }, 4000);
 
-    // alt satır: gruplar; üst satır: seçili gruptaki yüzükler (tek yüzüklü grupta boş kalır)
-    const sonBakilan = {};
-    function bag(anahtar, metin, secili, tam) {
-      const a = document.createElement("a"); a.href = "#" + anahtar; a.textContent = metin;
-      if (tam && tam !== metin) a.setAttribute("aria-label", tam);
-      if (secili) a.setAttribute("aria-current", secili);
-      return a;
-    }
-    function menu(anahtar) {
-      const grup = YUZUKLER[anahtar].grup, uyeler = (g) => Object.keys(YUZUKLER).filter((k) => YUZUKLER[k].grup === g);
-      sonBakilan[grup] = anahtar;
-      const alt = document.getElementById("alt"), gruplar = document.getElementById("gruplar"), odakta = document.activeElement?.closest?.("nav") ? document.activeElement.hash : null;
-      gruplar.replaceChildren(...Object.keys(GRUPLAR).map((g) => bag(sonBakilan[g] ?? uyeler(g)[0], GRUPLAR[g].ad, g === grup && "true")));
-      alt.replaceChildren(...(uyeler(grup).length > 1 ? uyeler(grup) : []).map((k) => bag(k, YUZUKLER[k].kisa ?? YUZUKLER[k].ad, k === anahtar && "page", YUZUKLER[k].ad)));
-      if (odakta) (alt.querySelector(`a[href="${odakta}"]`) ?? gruplar.querySelector(`a[href="${odakta}"]`))?.focus();
-    }
+// ---------- akıcılık ----------  kare süresi uzarsa çözünürlüğü kademeli düşürür
+let olcSay = 0, olcTop = 0;
+function akicilik(dt) { if (document.hidden || dt > 0.25 || s < 3) { olcSay = olcTop = 0; return; } olcTop += dt; if (++olcSay < 90) return; const ort = olcTop / olcSay; olcSay = olcTop = 0; if (ort > 0.0195 && Math.min(devicePixelRatio, kalite) > 1.1) { kalite = Math.max(1, Math.min(devicePixelRatio, kalite) - 0.35); boyutla(); } }
 
-    async function goster(anahtar) {
-      const benim = ++istek, y = YUZUKLER[anahtar];
-      menu(anahtar);
-      document.documentElement.style.setProperty("--vurgu", y.vurgu);
-      canvas.classList.add("gecis"); yazi.classList.add("gecis");
-      const gec = setTimeout(() => { durum.textContent = "YÜKLENİYOR…"; durum.classList.remove("gizli"); }, 500);
-      try {
-        const [v] = await Promise.all([yukle(anahtar), bekle(sahnedeki ? 350 : 0)]);
-        if (benim !== istek) return;             // bu arada başka yüzük seçildi
-        if (sahnedeki) scene.remove(sahnedeki);
-        scene.add(v.model); sahnedeki = v.model; kor = v.kor; altinlar = v.altinlar;
-        mix.uniforms.korGucu.value = kor ? 1 : 0;
-        rim.color.set(y.kontur);
-        scene.environment = kor ? studyo : kontrastli;
-        scene.environmentIntensity = GRUPLAR[y.grup].ortam;
-        onIsik.intensity = GRUPLAR[y.grup].on;
-        camera.position.set(0, 0.39, 0.92).multiplyScalar(y.uzaklik);
-        durum.classList.add("gizli"); canvas.classList.remove("gecis");
-      } catch (e) {
-        if (benim !== istek) return;
-        console.error(e); durum.textContent = "Model yüklenemedi"; durum.classList.remove("gizli");
-      } finally { clearTimeout(gec); }
-      document.getElementById("ad").textContent = y.ad;
-      document.getElementById("metin").textContent = y.metin;
-      document.title = y.ad + " · Güç Yüzükleri";
-      yazi.classList.remove("gecis");
-    }
-    const secili = () => (YUZUKLER[location.hash.slice(1)] ? location.hash.slice(1) : "kor-halka");
-    addEventListener("hashchange", () => goster(secili()));
-    addEventListener("keydown", (e) => {         // ← → ile gezinme
-      const yon = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!yon) return;
-      const k = Object.keys(YUZUKLER); location.hash = k[(k.indexOf(secili()) + yon + k.length) % k.length];
-    });
-    goster(secili());
+// ---------- çizim ----------
+const saat = new THREE.Clock(); let s = scrollY / innerHeight, sonraki = 0, kozSay = 0;
+const saydam = (id, o) => { const e = $(id); e.style.opacity = o.toFixed(3); e.style.visibility = o > 0.01 ? "visible" : "hidden"; };
+function topluluk(g, giris, cikis) {
+  const yer = (oran > 0.95 ? YATAY : DIKEY)[g], dar = oran <= 0.95; let i = 0; const kay = sonKam;
+  for (const [k, [fx, y0, b0]] of Object.entries(yer)) {
+    const m = Y[k], n = i++, a = S(giris + n * 0.07, giris + n * 0.07 + 0.95, s), c = S(cikis + n * 0.05, cikis + n * 0.05 + 0.9, s), b = tutlar[k]; if (!m) continue;
+    m.dis.visible = a > 0.001 && c < 0.999; b.hidden = !(a > 0.9 && c < 0.1); if (!m.dis.visible) continue;
+    const D = 0.030 + 0.012 * (n % 3), x = fx * oran / 2 * (dar ? 1 : Math.min(1, 1.9 / oran)) - kay.x * D, bb = b0 * (dar ? oran : Math.min(1, oran / 1.45)), t = saat.elapsedTime;
+    if (suruk?.k !== k) { m.a += m.v; m.v *= 0.94; } m.vurgu += ((secili === k ? 1 : 0) - m.vurgu) * 0.12;
+    m.dis.position.set(x * (1 + (1 - a) * 0.9), L(y0 - 1.1, y0, a) + c * 1.35 + (sakin ? 0 : Math.sin(t * 0.7 + m.faz) * 0.006), L(-3.2, 0, a) - c * 0.6 + m.vurgu * 0.05);
+    m.dis.scale.setScalar(m.olcek * bb * (1 + m.vurgu * 0.1)); m.dis.rotation.set(YUZUKLER[k].egim[0] * 0.75 + 0.34, 0, 0);
+    m.donen.rotation.y = YUZUKLER[k].egim[1] * 0.6 + (sakin ? 0 : Math.sin(t * 0.5 + m.faz) * 0.45) + m.a + (1 - a) * 7 * (n % 2 ? 1 : -1) + c * 3;
+    b.style.cssText = `left:${(x / oran + 0.5) * en}px;top:${(0.5 - y0) * boy}px;width:${bb * boy}px;height:${bb * boy}px`;
+  }
+}
+let sonBolum = -2, sonKam = { x: 0, y: 0 }; const bagliler = [...document.querySelectorAll("#serit a")], ACIKLAMA = { bir: [4.0, 4.5, 5.35, 5.65], elf: [6.75, 7.2, 8.15, 8.5], cuce: [9.6, 10.05, 11.15, 11.5], insan: [12.5, 12.95, 90, 99] };
+cizer.setAnimationLoop(() => {
+  const ham = saat.getDelta(), dt = Math.min(0.05, ham), t = saat.elapsedTime, hedefS = scrollY / boy; s += (hedefS - s) * (sakin ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(hedefS - s) < 0.0005) s = hedefS;
+  akicilik(ham); const gel = S(...Z.gelis, s), harf = S(...Z.harf, s), buyu = S(...Z.buyume, s), yuk = S(...Z.yukari, s), isi = S(3.1, 4.1, s);
 
-    function resize() {
-      const w = innerWidth, h = innerHeight;
-      const oran = Math.min(devicePixelRatio, 2);   // pencere başka ekrana taşınırsa keskin kalsın
-      renderer.setPixelRatio(oran); korComposer.setPixelRatio(oran); composer.setPixelRatio(oran);
-      renderer.setSize(w, h, false);
-      korComposer.setSize(w, h);
-      composer.setSize(w, h);
-      camera.aspect = w / h;
-      // dar ekranda yüzük yanlardan taşmasın ve metnin üstünde kalsın
-      camera.fov = w < h ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(Math.PI / 12) * h / w)) : 30;
-      if (w < h) camera.setViewOffset(w, h, 0, h * 0.08, w, h); else camera.clearViewOffset();
-      camera.updateProjectionMatrix();
-    }
-    addEventListener("resize", resize);
-    resize();
+  // başlık: ortasındaki O ile birlikte büyür
+  const ustY = oran > 0.95 ? 0.355 : 0.375, dar = Math.min(1, oran * 0.92), px = L(L(O.x, 0, buyu), 0, yuk), py = L(L(O.y, 0.07, buyu), ustY, yuk), b1 = L(L(O.b * 1.02, 0.60 * Math.min(1, oran * 1.25), buyu), 0.20 * (oran > 0.95 ? 1 : dar * 1.5), yuk);
+  { const k = b1 / (O.b * 1.02), q = baslik.material.uniforms; baslik.visible = harf > 0 && buyu < 0.75; baslik.scale.set(baslik.userData.w * k, baslik.userData.h * k, 1); baslik.position.set(px - O.x * k, py - O.y * k, 0); q.ac.value = harf; q.o.value = 1 - S(0.05, 0.6, buyu); q.kalin.value = 1; }
 
-    const clock = new THREE.Clock();
-    renderer.setAnimationLoop(() => {
-      const t = clock.getElapsedTime();
-      if (kor) {
-        // kor gibi düzensiz, yavaş nabız
-        kor.emissiveIntensity = 1.3 * (0.8 + 0.2 * Math.sin(t * 1.7) + 0.08 * Math.sin(t * 5.3));
-      }
-      controls.update();
-      if (kor) {
-        altinlar.forEach((a) => { a.mesh.material = siyah; });
-        scene.background = siyahPlan;
-        korComposer.render();
-        altinlar.forEach((a) => { a.mesh.material = a.malzeme; });
-        scene.background = arkaPlan;
-      }
-      composer.render();
-    });
-  </script>
+  const baskin = sahneCiz(t, dt), { ates, elf: orman, cuce: ocak, insan: sehir } = varlik; sonKam = baskin ? { x: baskin[1], y: baskin[2] } : { x: 0, y: 0 };
+  yaprakDus(orman, t, dt); kaz(S(9.0, 9.7, s) * (1 - S(11.4, 11.9, s)), t);
+  { const u = toz.material.uniforms; toz.visible = !!baskin; if (baskin) { const ad = Object.keys(varlik).reduce((a, b) => (varlik[b] > varlik[a] ? b : a)), c = TOZ[ad]; u.renk.value.setRGB(c[0], c[1], c[2]); u.o.value = c[3] * varlik[ad]; u.t.value = sakin ? 0 : t; u.kam.value.set(baskin[1], baskin[2]); } film.uniforms.t.value = sakin ? 0 : t; film.uniforms.guc.value = S(0.3, 1.5, s); }
+
+  // Tek Yüzük
+  if (tek) { const d = tek.dis; d.visible = gel > 0.0001; const uzak = 1 - gel;
+    d.position.set(L(0.9, px, gel), L(-0.25, py, gel), -26 * uzak * uzak); d.scale.setScalar(tek.olcek * b1);
+    const yatik = L(Math.PI / 2 - 0.16, 0.62, buyu); d.rotation.set(yatik + uzak * 9, (sakin ? 0 : Math.sin(t * 0.6) * 0.16 * (1 - buyu)) + uzak * 7, uzak * 3); const elde = suruk?.k === "kor-halka";
+    if (!elde) { tek.a += tek.v + (sakin ? 0 : TEK_HIZ * dt); tek.v *= 0.95; tek.egim = (tek.egim ?? 0) * Math.exp(-dt * 0.8); }
+    d.rotation.x += (tek.egim ?? 0) * buyu; tek.donen.rotation.y = 0.4 + tek.a;
+    tekTut.hidden = buyu < 0.9; if (!tekTut.hidden) tekTut.style.cssText = `left:${(px / oran + 0.5) * en}px;top:${(0.5 - py) * boy}px;width:${b1 * boy}px;height:${b1 * boy * 0.78}px`;
+    if (kor) { const m = kor.material, n = 0.9 + 0.1 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 5.3); m.color.lerpColors(altin, komur, isi); m.metalness = 1 - isi; m.emissiveIntensity = 1.5 * isi * n; m.opacity = kis(isi * 3); kor.visible = isi > 0.01; } }
+  topluluk("elf", Z.elf[0], Z.elf[1]); topluluk("cuce", Z.cuce[0], Z.cuce[1]); topluluk("insan", Z.insan[0], Z.insan[1]);
+
+  // közler, uzak örs
+  if (ates < 0.15) for (let i = 0; i < KN; i++) if (agir[i] < 0) ko[i] *= 0.9;
+  if (ates > 0.2 && !sakin) for (kozSay += dt * 34 * ates; kozSay > 1; kozSay--) koz();
+  if (ocak > 0.4 && t > sonraki) { Math.random() < 0.3 ? ses?.tas() : ses?.cekic(0.45); sonraki = t + 1.2 + Math.random() * 1.8; }
+  for (let i = 0; i < KN; i++) if (ko[i] > 0) { kv[i * 3 + 1] -= agir[i] * dt; if (agir[i] < 0) kv[i * 3] += Math.sin(t * 3 + i) * 0.25 * dt; for (let j = 0; j < 3; j++) kp[i * 3 + j] += kv[i * 3 + j] * dt; ko[i] = Math.max(0, ko[i] - dt * (agir[i] < 0 ? 0.42 : 1.5)); } kg.attributes.position.needsUpdate = kg.attributes.omur.needsUpdate = true;
+  alevIsik.intensity = ates * (3.2 + Math.sin(t * 9) * 0.5 + Math.sin(t * 5.3) * 0.5) + ocak * 0.9; ustIsik.color.setHex(sehir > 0.5 ? 0xffdca0 : ocak > 0.5 ? 0x9fc4ff : orman > 0.5 ? 0xffe9c4 : 0xffe2c0); ustIsik.intensity = 0.9 + sehir * 1.3 + orman * 1.0;
+
+  for (const [ad, [a, b, c, d]] of Object.entries(ACIKLAMA)) { const o = S(a, b, s) * (1 - S(c, d, s)); saydam("#b-" + ad, o); saydam("#g-" + ad, o); $("#b-" + ad).style.transform = sakin ? "" : `translateY(${((1 - S(a, b, s)) * 22 - S(c, d, s) * 22).toFixed(1)}px)`; }
+  const kn = S(...Z.kunye, s); saydam("#kunye", kn); if (oran <= 0.95 && kn > 0) saydam("#b-insan", 1 - kn); $("#b-insan").style.marginBottom = kn * 34 + "px";
+  if (scrollY > 10) { $("#ipucu").classList.remove("var"); $("#serit").classList.add("var"); }
+  const simdi = s < 3.4 ? -1 : s < 6.2 ? 0 : s < 8.9 ? 1 : s < 11.9 ? 2 : 3; if (simdi !== sonBolum) { sonBolum = simdi; bagliler.forEach((a, i) => (i === simdi ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); }
+  ses?.duzey({ ates, orman, ocak, sehir });
+
+  mix.uniforms.g.value = isi > 0.01 ? 1 : 0;
+  if (isi > 0.01 && tek) { const g = sahne.children.filter((o) => o !== tek.dis && o.visible && !o.isLight); g.forEach((o) => { o.visible = false; }); const eski = []; tek.dis.traverse((o) => { if (o.isMesh && o !== kor) { eski.push([o, o.material]); o.material = siyah; } });
+    korC.render(); eski.forEach(([o, m]) => { o.material = m; }); g.forEach((o) => { o.visible = true; }); }
+  ana.render();
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "design_system": {
+    "color": { "zemin": "#000000", "kemik (yazi)": "#f2e4c9", "kul (ikincil yazi)": "#cbb894", "altin (tek vurgu)": "#e2b25a", "sahne renkleri": "gorsellerden gelir: kor turuncusu, sonbahar altini, arduvaz mavisi, gun batimi fildisi" },
+    "typography": { "Tek Yuzuk ve logo": "IM Fell Double Pica SC", "Elfler": "Eagle Lake", "Cuceler": "MedievalSharp", "Insanlar": "Cinzel", "metin": "Alegreya 500", "baslik": "clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem)", "govde": "clamp(1.125rem, 0.98rem + 0.5vw, 1.375rem) / 1.5" },
+    "layout": { "metin yeri": "sol, sol, orta, sag; hep alt bantta", "kenar": "clamp(20px, 5.5vw, 104px)", "dar ekran": "yan katmanlar ortaya cekilir, one yakin olanlar seyrelir" },
+    "motion": { "kaynak": "kaydirma + imlec", "kendiliginden": "alev, selale, sis, toz, yaprak, yelken", "azaltilmis hareket": "kamera sabit, gecisler kalir" }
+  },
+  "design_style": { "mood": "gorkemli, agir, masalsi ama gercekci", "composition": "karanlik on cerceve, aydinlik derinlik, ortada yuzukler" },
+  "visual_effects": {
+    "parallax": { "kaynak": "Hollow Knight: her sahne ayri derinliklerde katman, yakinlar odak disi siluet", "sira": ["uzak", "sis", "orta", "yuzukler", "sis ve toz", "on"], "kayma orani (uzak/orta/on)": "0.045 / 0.12 / 0.28", "tek gorsel icinde derinlik": true },
+    "three_js": "yuzukler, isima, tas kirilmasi", "shader": "alev akisi, su, sis, keskin buyutme, film greni"
+  }
+}

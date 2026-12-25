@@ -1,4 +1,4 @@
-// Yirmi yüzüğün verisi ve taş gölgelendiricisi (taslak.html kullanır)
+// Yirmi yüzüğün verisi ve taş gölgelendiricisi (index.html kullanır)
 import * as THREE from "three";
 
 export const YUZUKLER = {
