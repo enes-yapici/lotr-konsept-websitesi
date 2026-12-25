@@ -11,8 +11,8 @@ Kullanıcının istekleri (kendi sözleriyle): "gerçekçi görüntüler olsun",
 | Elfler | huzur | geniş vadi, yana süzülen kamera, yapraklar |
 | Cüceler | ağırlık | kapanan kaya duvarlar, kazma sesi, içeri ilerleyen kamera |
 | İnsanlar | görkem | sütunların arasından açılan şehir |
+| Son: Yirmi Yüzük | yazgı | ekran kararır, on dokuz yüzük Tek Yüzük'ün çevresine dizilir, yazıt alev alıp hepsini aydınlatır |
 
 - Yapı: tek yönlü sinema akışı. Sıra hikâyenin kendisi olduğu için bölümlü ya da galeri düzeni seçilmedi.
 - İmza hareket: yüzük başlıktaki O'dur, büyür ve içinden Hüküm Dağı görünür.
 - Bilerek uyulmayan kural: scroll-craft "kaydır" ipucunu yasaklıyor. Açılış simsiyah olduğu için 4 saniye hareketsiz kalana gösteriliyor.
-- Açık konu: sayfanın sonu.
