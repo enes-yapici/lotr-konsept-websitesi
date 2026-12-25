@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yirmi Yüzük</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* her bölümün zemini ve mürekkebi */
+  body              { --zemin: #cfd8d4; --murekkep: #18241f; --soluk: #45564f; --cizgi: #18241f33; }
+  body[data-b=uc]   { --zemin: #dfe7e4; --murekkep: #18241f; --soluk: #45564f; --cizgi: #18241f33; }
+  body[data-b=yedi] { --zemin: #2b1710; --murekkep: #f2d3b4; --soluk: #c39a7c; --cizgi: #f2d3b433; }
+  body[data-b=dokuz]{ --zemin: #343b42; --murekkep: #e8ecef; --soluk: #aeb8c0; --cizgi: #e8ecef33; }
+  body[data-b=bir]  { --zemin: #0a0605; --murekkep: #f6d9b0; --soluk: #b08c6c; --cizgi: #f6d9b033; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 400 19px/1.5 "Alegreya Sans", "Gill Sans", sans-serif;
+         transition: background-color 1s, color 1s; overflow-x: hidden; }
+  h1, h2, h3, .no { font-family: Grenze, Georgia, serif; font-weight: 600; margin: 0; line-height: .88; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  #tuval { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 5; }
+  .gor { display: block; position: relative; touch-action: pan-y; cursor: grab; }
+  .gor:active { cursor: grabbing; }
+  main { overflow-x: clip; }
+  section { padding: 0 clamp(20px, 5vw, 80px); }
+
+  header { position: fixed; z-index: 6; top: 0; left: 0; right: 0; padding: 8px clamp(8px, 4vw, 68px); background: var(--zemin); transition: background-color 1s; }
+  body[data-b=bir] header { background: none; }
+  header nav { display: flex; justify-content: flex-end; }
+  header a { text-decoration: none; padding: 10px 12px; font: 400 20px/1 Grenze, Georgia, serif; color: var(--soluk); transition: color 1s; }
+  header a:hover, header a[aria-current] { color: var(--murekkep); }
+  header a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  /* açılış: halkaların halkası */
+  #acilis { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 2vw; }
+  h1 { font-size: clamp(76px, 11.5vw, 190px); }
+  #acilis p { max-width: 30ch; margin-top: 28px; font-size: 22px; line-height: 1.4; color: var(--soluk); }
+  #yorunge { position: relative; width: min(100%, 94svh); aspect-ratio: 1; justify-self: center; }
+  #yorunge i { position: absolute; inset: 0; margin: auto; border: 1px solid var(--cizgi); border-radius: 50%; width: var(--c); height: var(--c); }
+  #yorunge .gor { position: absolute; width: var(--b); height: var(--b); left: calc(var(--x) - var(--b) / 2); top: calc(var(--y) - var(--b) / 2); cursor: pointer; border-radius: 50%; }
+
+  .baslik { display: grid; grid-template-columns: auto minmax(0, 40ch); align-items: end; gap: clamp(20px, 4vw, 64px); }
+  .baslik h2 { font-size: clamp(110px, 19vw, 300px); }
+  .baslik p { font-size: 22px; line-height: 1.4; padding-bottom: .9em; }
+  h3 { font-size: 38px; line-height: 1; }
+  .aciklama { color: var(--soluk); }
+
+  #uc, #yedi, #dokuz { padding-top: 18vh; padding-bottom: 14vh; }
+  #uclu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; margin-top: 5vh; }
+  #uclu article:nth-child(2) { margin-top: 12vh; } #uclu article:nth-child(3) { margin-top: 3vh; }
+  #uclu .gor { width: 100%; aspect-ratio: 1; }
+  #uclu .aciklama { max-width: 32ch; margin-top: 12px; }
+
+  #sahne7 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 4vw; margin-top: 2vh; }
+  #buyuk { width: 100%; height: min(66vh, 56vw); }
+  #sahne7 .no { font-size: 120px; font-weight: 400; }
+  #sahne7 .aciklama { font-size: 22px; line-height: 1.4; margin-top: 18px; max-width: 30ch; min-height: 7em; }
+  #yedili { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1vw; border-top: 1px solid var(--cizgi); }
+  #yedili .gor { aspect-ratio: 1; cursor: pointer; border-top: 3px solid transparent; margin-top: -2px; border-radius: 0; }
+  #yedili .gor[aria-pressed=true] { border-color: var(--murekkep); }
+
+  #dokuzlu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6vh 3vw; margin-top: 7vh; }
+  #dokuzlu .gor { width: 100%; aspect-ratio: 5 / 4; }
+  #dokuzlu article { display: grid; grid-template-columns: 56px minmax(0, 1fr); }
+  #dokuzlu .gor { grid-column: 1 / -1; }
+  #dokuzlu .no { font-size: 34px; line-height: 1; }
+  #dokuzlu .aciklama { max-width: 34ch; line-height: 1.4; }
+
+  #bir { height: 300vh; padding: 0; }
+  #ocak { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  #ocak::before { content: ""; position: absolute; inset: 0; opacity: var(--isi, 0);
+    background: radial-gradient(58% 52% at 50% 46%, #a3300a66, #5a160544 45%, transparent 75%); }
+  #tek { position: absolute; inset: 0; width: 100%; }
+  #ocak h2 { position: absolute; left: clamp(20px, 5vw, 80px); top: 12vh; font-size: clamp(110px, 19vw, 300px); }
+  #ocak p { position: absolute; max-width: 30ch; bottom: 9vh; font-size: 22px; line-height: 1.4; }
+  #soguk { left: clamp(20px, 5vw, 80px); opacity: calc(1 - var(--isi, 0) * 2.2); }
+  #sicak { right: clamp(20px, 5vw, 80px); opacity: calc(var(--isi, 0) * 2.4 - 1.3); color: #ffb27a; }
+
+  footer { padding: 8vh clamp(20px, 5vw, 80px); color: var(--soluk); font-size: 16px; }
+  footer p { max-width: 70ch; } footer p + p { margin-top: 10px; }
+
+  /* yakından bakış */
+  #yakin { position: fixed; inset: 0; z-index: 4; background: var(--zemin); display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  #yakin[hidden] { display: none; }
+  #yakin-gor { width: 100%; height: 100%; }
+  #yakin-alt { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 clamp(20px, 5vw, 80px) 5vh; }
+  #yakin h2 { font-size: clamp(44px, 6vw, 88px); } #yakin .aciklama { margin-top: 12px; max-width: 46ch; }
+  #yakin-dugme { display: flex; gap: 8px; } #yakin-dugme button { padding: 12px 18px; border: 1px solid var(--cizgi); border-radius: 3px; white-space: nowrap; }
+  #yakin-dugme button:hover { border-color: currentColor; }
+  body.acik { overflow: hidden; } body.acik header { visibility: hidden; }
+
+  @media (max-width: 800px) {
+    body { font-size: 18px; }
+    #acilis { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 28px; padding-top: 72px; padding-bottom: 32px; }
+    #yorunge { order: -1; } #acilis p { margin-top: 14px; font-size: 20px; }
+    header nav { justify-content: space-between; }
+    .baslik { grid-template-columns: minmax(0, 1fr); gap: 8px; } .baslik p { font-size: 20px; padding: 0; }
+    #uclu { grid-template-columns: minmax(0, 1fr); gap: 7vh; } #uclu article:nth-child(n) { margin-top: 0; }
+    #sahne7 { grid-template-columns: minmax(0, 1fr); gap: 0; } #buyuk { height: 88vw; } #sahne7 .no { font-size: 64px; } #sahne7 .aciklama { font-size: 20px; margin-top: 8px; min-height: 6em; }
+    #dokuzlu { gap: 4vh 10px; } #dokuzlu article { grid-template-columns: 1fr; justify-items: center; } #dokuzlu .aciklama { display: none; } #dokuzlu .gor { aspect-ratio: 1; } #dokuzlu .no { font-size: 26px; }
+    #ocak p { font-size: 20px; right: 20px; left: 20px; }
+    #yakin-alt { flex-direction: column; align-items: stretch; } #yakin-dugme button { flex: 1; padding: 12px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, header, header a { transition: none; } }
+</style>
+</head>
+<body data-b="acilis">
+<header><nav aria-label="Bölümler"><a href="#uc">Üç</a><a href="#yedi">Yedi</a><a href="#dokuz">Dokuz</a><a href="#bir">Bir</a></nav></header>
+
+<main id="icerik">
+  <section id="acilis" data-bolum="acilis">
+    <div>
+      <h1>Yirmi Yüzük</h1>
+      <p>Üçü elflere, yedisi cücelere, dokuzu insanlara gitti. Sonuncusu, hepsine hükmetmek için dövüldü.</p>
+    </div>
+    <div id="yorunge" role="group" aria-label="Yirmi yüzük; yakından bakmak için birini seçin"></div>
+  </section>
+
+  <section id="uc" data-bolum="uc">
+    <div class="baslik"><h2>Üç</h2><p>Elfler için Celebrimbor dövdü. Sauron onlara hiç dokunmadı; savaşmak için değil, korumak ve onarmak için yapıldılar.</p></div>
+    <div id="uclu"></div>
+  </section>
+
+  <section id="yedi" data-bolum="yedi">
+    <div class="baslik"><h2>Yedi</h2><p>Cüce beylerine verildi. Sahiplerini gölgeye çeviremediler, ama içlerindeki altın açlığını büyüttüler.</p></div>
+    <div id="sahne7">
+      <button class="gor" id="buyuk"></button>
+      <div aria-live="polite"><div class="no" id="no7"></div><p class="aciklama" id="metin7"></p></div>
+    </div>
+    <div id="yedili" role="group" aria-label="Cüce yüzükleri"></div>
+  </section>
+
+  <section id="dokuz" data-bolum="dokuz">
+    <div class="baslik"><h2>Dokuz</h2><p>Krallar, büyücüler ve savaşçılar taktı. Önce güç ve uzun ömür verdi, sonra takanları Nazgûl'e dönüştürdü.</p></div>
+    <div id="dokuzlu"></div>
+  </section>
+
+  <section id="bir" data-bolum="bir">
+    <div id="ocak">
+      <h2>Bir</h2>
+      <button class="gor" id="tek" data-y="kor-halka" aria-label="Tek Yüzük, yakından bak"></button>
+      <p id="soguk">Hüküm Dağı'nda, gizlice dövüldü. Soğukken düz bir altın halkadan farkı yoktur.</p>
+      <p id="sicak">Ateşe girince konuşur. Yazı, içini ve dışını dolaşır.</p>
+    </div>
+  </section>
+</main>
+
+<footer data-bolum="bir">
+  <p>Bu, ticari amacı olmayan ve resmî olmayan bir hayran projesidir. Tolkien Estate, Middle-earth Enterprises veya Amazon ile bağlantısı yoktur.</p>
+  <p>Yazıt: Tengwar Annatar (Johan Winge), çeviri Glaemscribe (Benjamin Babut). Modeller Blender ile yapıldı.</p>
+</footer>
+
+<div id="yakin" role="dialog" aria-modal="true" aria-labelledby="yakin-ad" hidden>
+  <div class="gor" id="yakin-gor"></div>
+  <div id="yakin-alt">
+    <div><h2 id="yakin-ad"></h2><p class="aciklama" id="yakin-metin"></p></div>
+    <div id="yakin-dugme"><button data-git="-1">Önceki</button><button data-git="1">Sonraki</button><button id="kapat">Kapat</button></div>
+  </div>
+</div>
+<canvas id="tuval" aria-hidden="true"></canvas>
+
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { YUZUKLER, TASLAR, tasYap } from "./yuzukler.js";
+
+const $ = (s) => document.querySelector(s), sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const grup = (g) => Object.keys(YUZUKLER).filter((k) => YUZUKLER[k].grup === g);
+const SIRA = [...grup("elf"), ...grup("cuce"), ...grup("insan"), "kor-halka"];
+YUZUKLER["kor-halka"].ad = "Tek Yüzük"; YUZUKLER["kor-halka"].metin = "Hepsine hükmetmek için dövüldü. Yazısı yalnızca ateşte görünür.";
+
+// ---------- sayfadaki yüzük yuvaları ----------
+function yuva(k, etiket = "button") {
+  const e = document.createElement(etiket); e.className = "gor"; e.dataset.y = k;
+  e.setAttribute("aria-label", YUZUKLER[k].ad + ", yakından bak"); return e;
+}
+const yer = (e, x, y, b) => { e.style.cssText = `--x:${x}%;--y:${y}%;--b:${b}%`; return e; };
+for (const c of [36, 62, 86]) { const i = document.createElement("i"); i.style.setProperty("--c", c + "%"); $("#yorunge").append(i); }
+$("#yorunge").append(yer(yuva("kor-halka"), 50, 50, 19));
+for (const [g, r, b] of [["elf", 18, 14.5], ["cuce", 31, 14.5], ["insan", 43, 13.5]]) grup(g).forEach((k, i, l) => {
+  const a = (i / l.length) * 2 * Math.PI - Math.PI / 2; $("#yorunge").append(yer(yuva(k), 50 + r * Math.cos(a), 50 + r * Math.sin(a), b)); });
+for (const k of grup("elf")) { const a = document.createElement("article"), h = document.createElement("h3"), p = document.createElement("p");
+  h.textContent = YUZUKLER[k].ad; p.className = "aciklama"; p.textContent = YUZUKLER[k].metin; a.append(yuva(k), h, p); $("#uclu").append(a); }
+for (const k of grup("insan")) { const a = document.createElement("article"), n = document.createElement("div"), p = document.createElement("p");
+  n.className = "no"; n.textContent = YUZUKLER[k].kisa; p.className = "aciklama"; p.textContent = YUZUKLER[k].metin; a.append(yuva(k), n, p); $("#dokuzlu").append(a); }
+for (const k of grup("cuce")) { const e = yuva(k); e.setAttribute("aria-label", YUZUKLER[k].ad); e.dataset.sec = ""; $("#yedili").append(e); }
+function sec7(k) {
+  $("#buyuk").dataset.y = k; $("#buyuk").setAttribute("aria-label", YUZUKLER[k].ad + ", yakından bak");
+  $("#no7").textContent = YUZUKLER[k].kisa; $("#metin7").textContent = YUZUKLER[k].metin;
+  document.querySelectorAll("#yedili .gor").forEach((e) => e.setAttribute("aria-pressed", e.dataset.y === k));
+}
+sec7("cuce-4");
+
+// ---------- tek tuval, çok görünüm ----------
+const tuval = $("#tuval"), cizer = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, alpha: true });
+cizer.toneMapping = THREE.ACESFilmicToneMapping; cizer.setScissorTest(true); cizer.setClearColor(0, 0);
+const sahne = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 1, 0.001, 2), pmrem = new THREE.PMREMGenerator(cizer);
+const oda = new THREE.Scene(); oda.background = new THREE.Color(0.035, 0.035, 0.04);
+for (const [x, y, z, en, boy, g] of [[3, 5, 3, 3, 3, 9], [-5, 2, 2, 1.6, 5, 7], [1, 3, -5, 5, 1.4, 6], [5, -1, -1, 1.2, 4, 4], [-1, -4, 3, 4, 1.2, 2.5], [0, 1, 6, 1, 4, 3]]) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(en, boy), new THREE.MeshBasicMaterial({ color: new THREE.Color(g, g, g), side: THREE.DoubleSide })); p.position.set(x, y, z); p.lookAt(0, 0, 0); oda.add(p); }
+const ORTAM = { kontrast: pmrem.fromScene(oda, 0.02).texture, yumusak: pmrem.fromScene(new RoomEnvironment(), 0.04).texture };
+const isik1 = new THREE.DirectionalLight(0xffe2c0, 0.8), isik2 = new THREE.DirectionalLight(0xffffff, 0.6), isik3 = new THREE.DirectionalLight(0xffd9a0, 0);
+isik1.position.set(0.3, 0.5, 0.4); isik2.position.set(-0.4, 0.1, -0.5); isik3.position.set(-0.15, 0.25, 0.9); sahne.add(isik1, isik2, isik3);
+const AYAR = { tek: ["yumusak", 0.4, 0], nenya: ["kontrast", 0.6, 0], elf: ["kontrast", 1.1, 0.2], cuce: ["kontrast", 1.25, 1.2], insan: ["kontrast", 1.1, 0.5] };
+
+const draco = new DRACOLoader(); draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
+const yukleyici = new GLTFLoader(); yukleyici.setDRACOLoader(draco);
+const model = {}; let kor = null;
+for (const k of ["kor-halka", ...SIRA.filter((k) => k !== "kor-halka")]) yukleyici.loadAsync(YUZUKLER[k].dosya).then((g) => {
+  const taslar = []; g.scene.traverse((o) => { if (!o.isMesh) return; if (o.material.name === "Kor") kor = o.material; else if (TASLAR[o.material.name]) taslar.push(o); });
+  taslar.forEach((o) => tasYap(o, TASLAR[o.material.name]));
+  const d = new THREE.Group(); d.add(g.scene); d.visible = false; sahne.add(d); model[k] = d;
+}).catch((e) => console.error(k, e));
+
+const altin = new THREE.Color(1, 0.71, 0.29), komur = new THREE.Color(0.2, 0.012, 0);
+function isit(t, zaman) {            // 0 = soğuk altın, 1 = kor
+  if (!kor) return; const n = 0.88 + 0.12 * Math.sin(zaman * 1.7) + 0.05 * Math.sin(zaman * 5.3);
+  kor.color.lerpColors(altin, komur, t); kor.metalness = 1 - t; kor.roughness = 0.25 + 0.15 * t; kor.emissiveIntensity = 1.35 * t * n;
+  kor.transparent = true; kor.opacity = Math.min(1, t * 3); kor.visible = t > 0.01;      // soğukken düz altın
+}
+
+const donus = new WeakMap();         // yuva → { a: elle dönüş, v: hız, faz }
+const hal = (e) => { if (!donus.has(e)) donus.set(e, { a: 0, v: 0, faz: Math.random() * 6 }); return donus.get(e); };
+let en = 0, boy = 0, isi = 0;
+function boyutla() { en = document.documentElement.clientWidth; boy = innerHeight; cizer.setPixelRatio(Math.min(devicePixelRatio, 2)); cizer.setSize(en, boy, false); tuval.style.height = boy + "px"; }
+addEventListener("resize", boyutla); boyutla();
+
+function gorunum(e, zaman) {
+  const k = e.dataset.y, m = model[k]; if (!m) return;
+  const q = e.getBoundingClientRect(); if (q.bottom < 0 || q.top > boy || q.right < 0 || q.left > en || !q.width) return;
+  const y = YUZUKLER[k], h = hal(e), tekmi = k === "kor-halka", [ort, guc, on] = AYAR[k === "nenya" ? "nenya" : tekmi && e.id !== "tek" && e.id !== "yakin-gor" ? "cuce" : y.grup];
+  h.a += h.v; h.v *= 0.94;
+  const kendi = sakin ? 0 : tekmi ? zaman * 0.16 : Math.sin(zaman * 0.45 + h.faz) * 0.5;      // taşlılar salınır, düz halka döner
+  m.rotation.set(0, 0, 0); m.children[0].rotation.set(0, y.egim[1] + kendi + h.a, 0); m.rotation.x = y.egim[0]; m.position.y = y.y; m.visible = true;
+  sahne.environment = ORTAM[ort]; sahne.environmentIntensity = guc; isik3.intensity = on; isik2.color.set(y.kontur);
+  if (tekmi) isit(e.id === "tek" ? isi : 1, zaman);
+  const oran = q.width / q.height; kamera.aspect = oran; kamera.position.set(0, 0.39, 0.92).multiplyScalar(y.uzaklik * (e.id === "tek" ? 0.86 : 0.8) / Math.min(1, oran)); kamera.lookAt(0, 0, 0); kamera.updateProjectionMatrix();
+  cizer.setViewport(q.left, boy - q.bottom, q.width, q.height); cizer.setScissor(q.left, boy - q.bottom, q.width, q.height);
+  cizer.render(sahne, kamera); m.visible = false;
+}
+const saat = new THREE.Clock(), yuvalar = [...document.querySelectorAll("main .gor")];
+cizer.setAnimationLoop(() => {
+  const z = saat.getElapsedTime(); tuval.style.transform = `translateY(${scrollY}px)`;
+  const b = $("#bir").getBoundingClientRect(); isi = Math.min(1, Math.max(0, (-b.top / (b.height - boy) - 0.12) / 0.6)); $("#ocak").style.setProperty("--isi", isi.toFixed(3));
+  cizer.setViewport(0, 0, en, boy); cizer.setScissor(0, 0, en, boy); cizer.clear(); cizer.autoClear = false;
+  if (!$("#yakin").hidden) gorunum($("#yakin-gor"), z); else yuvalar.forEach((e) => gorunum(e, z));
+});
+
+// ---------- bölüm renkleri ve menü ----------
+const bolumler = [...document.querySelectorAll("[data-bolum]")];
+function bolumBul() {
+  const o = bolumler.filter((s) => s.getBoundingClientRect().top < boy * 0.55).pop() ?? bolumler[0], b = o.dataset.bolum;
+  if (document.body.dataset.b === b) return; document.body.dataset.b = b;
+  document.querySelectorAll("header a").forEach((a) => a.hash === "#" + b ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", bolumBul, { passive: true }); bolumBul();
+
+// ---------- sürükle: döndür, dokun: yakından bak ----------
+let tut = null, suruklendi = false;
+addEventListener("pointerdown", (e) => { const g = e.target.closest(".gor"); if (g) { tut = { g, x: e.clientX, top: 0 }; } suruklendi = false; });
+addEventListener("pointermove", (e) => { if (!tut) return; const d = e.clientX - tut.x; tut.x = e.clientX; tut.top += Math.abs(d); if (tut.top > 6) { suruklendi = true; hal(tut.g).v = d * 0.004; } });
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { tut = null; });
+let donulecek = null;
+function yakinGoster(k) {
+  const y = YUZUKLER[k]; $("#yakin-gor").dataset.y = k; $("#yakin-ad").textContent = y.ad; $("#yakin-metin").textContent = y.metin;
+  document.body.dataset.b = { elf: "uc", cuce: "yedi", insan: "dokuz", tek: "bir" }[y.grup];
+}
+function ac(k, kaynak) { donulecek = kaynak; $("#yakin").hidden = false; document.body.classList.add("acik"); $("#icerik").inert = true; yakinGoster(k); $("#kapat").focus({ preventScroll: true }); }
+function kapat() { $("#yakin").hidden = true; document.body.classList.remove("acik"); $("#icerik").inert = false; document.body.dataset.b = ""; bolumBul(); donulecek?.focus({ preventScroll: true }); }
+const git = (n) => yakinGoster(SIRA[(SIRA.indexOf($("#yakin-gor").dataset.y) + n + SIRA.length) % SIRA.length]);
+$("#icerik").addEventListener("click", (e) => { const g = e.target.closest(".gor"); if (!g || suruklendi) return; "sec" in g.dataset ? sec7(g.dataset.y) : ac(g.dataset.y, g); });
+$("#kapat").addEventListener("click", kapat);
+document.querySelectorAll("[data-git]").forEach((b) => b.addEventListener("click", () => git(+b.dataset.git)));
+addEventListener("keydown", (e) => { if ($("#yakin").hidden) return; if (e.key === "Escape") kapat(); if (e.key === "ArrowLeft") git(-1); if (e.key === "ArrowRight") git(1);
+  if (e.key === "Tab") { const b = [...document.querySelectorAll("#yakin button")], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } });
+</script>
+</body>
+</html>
