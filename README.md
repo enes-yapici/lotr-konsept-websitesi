@@ -2,7 +2,7 @@
 
 Kaydırdıkça ilerleyen 3D bir hikâye: Tek Yüzük başlıktaki O'nun yerine gelir, ardından elf, cüce ve insan yüzükleri kendi dünyalarının önünde belirir. Yüzükler Blender ile modellendi, arka planlar Gemini ile üretildi, sayfa Claude Code ile yazıldı. Öğrenme amaçlı.
 
-**Canlı:** https://enes-yapici.github.io/lotr-konsept-websitesi/
+**Canlı:** https://enes-yapici.github.io/lotr-rings-designs-konsept/
 
 ## Çalıştırma
 
